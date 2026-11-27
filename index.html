@@ -7,9 +7,9 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Cinzel:wght@600&family=Courier+Prime:wght@700&family=Dancing+Script:wght@600&family=Great+Vibes&family=Inter:wght@400;600;700&family=Montserrat:wght@600&family=Oswald:wght@500&family=Playfair+Display:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Courier+Prime:wght@700&family=Dancing+Script:wght@600&family=Great+Vibes&family=Inter:wght@400;600;700&family=Montserrat:wght@600&family=Playfair+Display:wght@600&display=swap">
 <style>
-/* Layout: Werkbank — Werkzeugleiste links, das fotografierte Werkstück groß daneben; auf dem Handy untereinander. */
+/* Layout: Werkbank — 3 Schritte links, das Werkstück groß daneben; auf dem Handy untereinander. */
 :root{
   --bg:#efe9e1;
   --surface:#fbf8f4;
@@ -58,66 +58,79 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.primary:hover{filter:brightness(1.07)}
 .btn.ghost{background:transparent}
 .btn.sm{min-height:34px;padding:5px 10px;font-size:.82rem}
+.btn.big{min-height:48px;font-size:1rem}
 .btn svg{width:18px;height:18px;flex:none}
 
-.app{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:calc(100% - 64px)}
+.app{display:grid;grid-template-columns:350px minmax(0,1fr);min-height:calc(100% - 64px)}
 .panel{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:2}
-.tab{border:0;background:none;padding:10px 2px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-size:.75rem;color:var(--muted);border-bottom:2px solid transparent}
-.tab svg{width:22px;height:22px}
-.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
-.pane{padding:16px;display:flex;flex-direction:column;gap:16px}
-.pane h2{margin:0;font-family:var(--font-display);font-size:1.05rem;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:2}
+.step{border:0;background:none;padding:12px 4px 10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:.88rem;color:var(--muted);border-bottom:3px solid transparent;font-weight:600}
+.step b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;font-size:.8rem;flex:none}
+.step[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.step[aria-selected="true"] b{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pane{padding:18px 16px;display:flex;flex-direction:column;gap:18px}
+.pane h2{margin:0;font-family:var(--font-display);font-size:1.1rem;font-weight:800}
+.pane h3{margin:0;font-size:.95rem;font-weight:700}
+.sub{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
 .hint{margin:0;color:var(--muted);font-size:.85rem}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label,.lbl{font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.01em}
-.field input[type=text],.field input[type=tel],.field input[type=email],.field input[type=number],.field select,.field textarea{
+.field input[type=text],.field input[type=tel],.field input[type=email],.field select,.field textarea,.textin{
   width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:9px 11px}
-.field textarea{min-height:80px;resize:vertical}
+.field textarea{min-height:76px;resize:vertical}
+.check{display:flex;gap:10px;align-items:center;font-size:.9rem;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>.grow{flex:1;min-width:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input[type=range]{width:100%;accent-color:var(--accent)}
 
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:5px 12px;font-size:.82rem;cursor:pointer;font-weight:600}
+.chip{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:6px 12px;font-size:.84rem;cursor:pointer;font-weight:600}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 
+.samples{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.samples button{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:8px 4px;cursor:pointer;font-size:.76rem;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px}
+.samples button:hover{border-color:var(--accent);color:var(--accent)}
+.samples svg{width:30px;height:30px}
+
 .grid-orn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.orn{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);cursor:pointer;padding:8px;color:var(--ink);display:grid;place-items:center}
+.orn{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);cursor:pointer;padding:9px;color:var(--ink);display:grid;place-items:center}
 .orn:hover{border-color:var(--accent);color:var(--accent)}
 .orn svg{width:100%;height:100%}
-.grid-pat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pat{aspect-ratio:1.4;border:1px solid var(--line);border-radius:8px;cursor:pointer;background-color:var(--surface-2);padding:0;overflow:hidden;position:relative}
-.pat span{position:absolute;inset:auto 0 0 0;background:var(--surface);font-size:.72rem;padding:2px;text-align:center}
-.pat:hover{border-color:var(--accent)}
 
-.seg{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:var(--surface-2);padding:8px 2px 6px;font-size:.74rem;cursor:pointer;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:8px 2px;font-size:.82rem;cursor:pointer;border-left:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600}
 .seg button:first-child{border-left:0}
-.seg button i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.seg button i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 
 .fontlist{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.fontlist button{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:6px;cursor:pointer;font-size:1.1rem;line-height:1.4;display:flex;flex-direction:column;align-items:center}
+.fontlist button{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:6px;cursor:pointer;font-size:1.1rem;line-height:1.35;display:flex;flex-direction:column;align-items:center}
 .fontlist button small{font-family:var(--font-body);font-size:.68rem;color:var(--muted)}
 .fontlist button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 
-.selbox{border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:12px;background:var(--surface-2)}
-.selbox h3{margin:0;font-size:.9rem}
-.effdesc{margin:0;font-size:.8rem;color:var(--muted);min-height:2.4em}
-.iconrow{display:flex;gap:6px;flex-wrap:wrap}
-.iconbtn{width:38px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.selbox{border:1.5px solid var(--accent);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--accent-soft)}
+.selbox .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.effdesc{margin:0;font-size:.8rem;color:var(--muted)}
+.iconrow{display:flex;gap:6px}
+.iconbtn{height:34px;padding:0 10px;border:1px solid var(--line);background:var(--surface);border-radius:8px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.8rem;font-weight:600}
 .iconbtn:hover{border-color:var(--accent);color:var(--accent)}
-.iconbtn svg{width:18px;height:18px}
+.iconbtn svg{width:16px;height:16px}
 .iconbtn.danger:hover{border-color:#b3402a;color:#b3402a}
+
+.price{border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px;font-variant-numeric:tabular-nums}
+.price .line{display:flex;justify-content:space-between;gap:10px;font-size:.88rem}
+.price .total{display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;border-top:1px solid var(--line);padding-top:6px}
+.price small{color:var(--muted);font-size:.75rem}
+.process{margin:0;padding-left:1.2em;color:var(--muted);font-size:.84rem;display:flex;flex-direction:column;gap:4px}
+.process strong{color:var(--ink)}
 
 .stage{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--stage);
   background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb,var(--muted) 22%,transparent) 1px, transparent 0);background-size:18px 18px}
 .stagebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
   padding-block:10px;padding-right:max(16px,env(safe-area-inset-right,0px));padding-left:16px}
 .stagebar .meta{font-size:.82rem;color:var(--muted)}
+.pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
 .canvas-wrap{flex:1;display:grid;place-items:center;padding:8px 16px 24px;min-height:320px}
 .canvas-holder{box-shadow:0 10px 30px rgba(30,18,8,.18),0 0 0 1px var(--line);border-radius:4px;overflow:hidden;background:var(--surface);max-width:100%}
 
@@ -125,17 +138,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .empty-card{pointer-events:auto;background:var(--surface);border:1.5px dashed var(--muted);border-radius:14px;padding:28px 22px;max-width:440px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
 .empty-card h2{margin:0;font-family:var(--font-display);font-size:1.35rem}
 .empty-card p{margin:0;color:var(--muted)}
-.empty-card .row{justify-content:center}
 .empty.drag .empty-card{border-color:var(--accent);background:var(--accent-soft)}
 
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(20px);opacity:0;
   background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;transition:.25s;pointer-events:none;z-index:50;max-width:calc(100% - 32px);text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-.modal{position:fixed;inset:0;background:rgba(20,12,6,.55);display:grid;place-items:center;padding:16px;z-index:40}
-.modal-card{background:var(--surface);border-radius:14px;max-width:520px;width:100%;padding:20px;display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow:auto}
-.modal-card img{border-radius:8px;border:1px solid var(--line);background:var(--stage)}
-.modal-card h2{margin:0;font-family:var(--font-display)}
 
 .status{font-size:.85rem;padding:8px 10px;border-radius:8px;background:var(--accent-soft)}
 .status.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
@@ -156,173 +163,140 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <div class="brand">
     <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="5"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="12" stroke="var(--brass)"/></g></svg>
     <div>
-      <h1 id="storeName">Gravur-Studio</h1>
-      <small>Werkstück fotografieren, Gravur gestalten, bestellen</small>
+      <h1 id="storeName">Premium Gravur</h1>
+      <small>Gravur-Studio · Foto hochladen, gestalten, anfragen</small>
     </div>
   </div>
   <div class="top-actions">
     <button class="btn ghost sm" id="undoBtn" title="Rückgängig (Strg+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 7h-6V1M8 7a9 9 0 1 1-2 9"/></svg><span class="hide-sm">Rückgängig</span></button>
-    <button class="btn ghost sm" id="redoBtn" title="Wiederholen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 7h-6V1M8 7a9 9 0 1 1-2 9" transform="scale(-1 1) translate(-24 0)"/></svg><span class="hide-sm">Wiederholen</span></button>
-    <button class="btn sm" id="downloadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Bild speichern</button>
-    <button class="btn primary sm" id="orderTopBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Gravur anfragen</button>
+    <button class="btn sm" id="downloadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Entwurf speichern</button>
   </div>
 </header>
 
 <main class="app">
   <aside class="panel">
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" aria-selected="true" data-tab="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Werkstück</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/></svg>Motive</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20c4-1 5-6 9-6s3 4 7 2M15 4l5 5-8 8H7v-5z"/></svg>Zeichnen</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4 10-10"/></svg>Anfrage</button>
+    <div class="steps" role="tablist">
+      <button class="step" role="tab" aria-selected="true" data-tab="photo"><b>1</b>Foto</button>
+      <button class="step" role="tab" aria-selected="false" data-tab="design"><b>2</b>Gestalten</button>
+      <button class="step" role="tab" aria-selected="false" data-tab="order"><b>3</b>Anfrage</button>
     </div>
 
-    <!-- Werkstück -->
+    <!-- 1 Foto -->
     <section class="pane" data-pane="photo">
-      <h2>Foto deines Werkstücks</h2>
-      <p class="hint">Fotografiere das Teil gerade von vorne, mit gutem Licht und ruhigem Hintergrund – oder lade ein vorhandenes Foto hoch.</p>
+      <h2>Foto deines Stücks</h2>
+      <p class="hint">Fotografiere die Stelle, die graviert werden soll – gerade von vorne, mit gutem Licht.</p>
       <div class="row">
-        <label class="btn primary grow" for="camInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Jetzt fotografieren</label>
-        <label class="btn grow" for="fileInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></svg>Foto hochladen</label>
+        <label class="btn primary big grow" for="camInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotografieren</label>
+        <label class="btn big grow" for="fileInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></svg>Hochladen</label>
       </div>
       <input id="camInput" type="file" accept="image/*" capture="environment" hidden>
       <input id="fileInput" type="file" accept="image/*" hidden>
       <div class="field">
-        <span class="lbl">Material des Werkstücks</span>
+        <span class="lbl">Kein Foto zur Hand? Beispiel wählen</span>
+        <div class="samples">
+          <button type="button" data-sample="lighter"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="4" width="14" height="25" rx="2"/><path d="M9 11h14"/></svg>Feuerzeug</button>
+          <button type="button" data-sample="knife"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16l5-4h12v8H8zM19 13h11v6H19z"/></svg>Messer</button>
+          <button type="button" data-sample="tag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="6" width="16" height="23" rx="6"/><circle cx="16" cy="10" r="1.6"/><path d="M16 2v6"/></svg>Anhänger</button>
+          <button type="button" data-sample="watch"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="8.5"/></svg>Uhr</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl">Oberfläche</span>
         <div class="chips" id="matChips"></div>
         <p class="hint" id="matHint"></p>
       </div>
-      <div class="field">
-        <span class="lbl">Ohne eigenes Foto testen</span>
-        <div class="row">
-          <button class="btn sm" data-sample="steel">Edelstahl</button>
-          <button class="btn sm" data-sample="alu">Alu eloxiert</button>
-          <button class="btn sm" data-sample="brass">Messing</button>
-          <button class="btn sm" data-sample="silver">Silber</button>
-        </div>
+      <div class="row">
+        <button class="btn sm" id="rotateImg">Foto drehen 90°</button>
       </div>
-      <div class="selbox">
-        <h3>Foto anpassen</h3>
-        <div class="field"><label for="fBright">Helligkeit</label><input type="range" id="fBright" min="-0.5" max="0.5" step="0.01" value="0"></div>
-        <div class="field"><label for="fContrast">Kontrast</label><input type="range" id="fContrast" min="-0.5" max="0.5" step="0.01" value="0"></div>
-        <div class="field"><label for="fSat">Farbsättigung</label><input type="range" id="fSat" min="-1" max="1" step="0.01" value="0"></div>
-        <div class="row">
-          <button class="btn sm" id="rotateImg">Drehen 90°</button>
-          <button class="btn sm" id="bwImg">Schwarzweiß</button>
-          <button class="btn sm ghost" id="resetImg">Zurücksetzen</button>
-        </div>
-      </div>
+      <button class="btn primary big" data-go="design">Weiter: Gravur gestalten →</button>
     </section>
 
-    <!-- Text -->
-    <section class="pane" data-pane="text" hidden>
-      <h2>Name oder Text</h2>
-      <div class="field">
-        <label for="textValue">Text</label>
-        <input type="text" id="textValue" value="Für immer" maxlength="80">
+    <!-- 2 Gestalten -->
+    <section class="pane" data-pane="design" hidden>
+      <div class="selbox" id="selPane" hidden>
+        <div class="head"><h3 id="selTitle">Ausgewählt</h3>
+          <div class="iconrow">
+            <button class="iconbtn" id="centerBtn" title="Mittig setzen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>Mitte</button>
+            <button class="iconbtn danger" id="delBtn" title="Löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Löschen</button>
+          </div>
+        </div>
+        <div class="seg" id="effectSeg"></div>
+        <p class="effdesc" id="effDesc"></p>
       </div>
+
       <div class="field">
-        <span class="lbl">Schriftart</span>
+        <h2>Text</h2>
+        <div class="row">
+          <input class="grow textin" type="text" id="textValue" value="Für Papa" maxlength="60" aria-label="Gravurtext">
+          <button class="btn primary" id="addTextBtn">Hinzufügen</button>
+        </div>
         <div class="fontlist" id="fontList"></div>
       </div>
-      <button class="btn primary" id="addTextBtn">+ Text auf das Werkstück setzen</button>
-      <p class="hint">Vorhandenen Text ändern: im Bild antippen, dann Text oder Schrift hier anpassen.</p>
-    </section>
 
-    <!-- Motive -->
-    <section class="pane" data-pane="orn" hidden>
-      <h2>Eigenes Logo</h2>
-      <label class="btn primary" for="logoInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></svg>Logo oder Grafik hochladen</label>
-      <input id="logoInput" type="file" accept="image/*" hidden>
-      <p class="hint">Am besten ein dunkles Logo auf weißem oder transparentem Hintergrund (PNG oder JPG). Helle Flächen werden automatisch entfernt.</p>
-      <h2>Motive &amp; Ornamente</h2>
-      <div class="grid-orn" id="ornGrid"></div>
-      <div class="field">
-        <span class="lbl">Flächenmuster</span>
-        <div class="grid-pat" id="patGrid"></div>
+      <div class="sub">
+        <h3>Motiv</h3>
+        <div class="grid-orn" id="ornGrid"></div>
       </div>
+
+      <div class="sub">
+        <h3>Eigene Grafik oder Foto</h3>
+        <label class="btn" for="logoInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></svg>Grafik hochladen</label>
+        <input id="logoInput" type="file" accept="image/*" hidden>
+        <p class="hint">Logo, Pfotenabdruck, Kinderzeichnung … Heller Hintergrund wird automatisch entfernt.</p>
+      </div>
+
+      <p class="hint">Tipp: Elemente im Bild verschieben, an den Ecken vergrößern und drehen.</p>
+      <button class="btn primary big" data-go="order">Weiter: Anfrage senden →</button>
     </section>
 
-    <!-- Zeichnen -->
-    <section class="pane" data-pane="draw" hidden>
-      <h2>Freihand zeichnen</h2>
-      <p class="hint">Zeichne mit dem Finger oder der Maus direkt auf das Werkstück – z. B. eine Unterschrift oder eine Kinderzeichnung.</p>
-      <button class="btn primary" id="drawToggle">Zeichnen starten</button>
-      <div class="field"><label for="brushSize">Strichstärke</label><input type="range" id="brushSize" min="2" max="40" value="8"></div>
-    </section>
-
-    <!-- Anfrage -->
+    <!-- 3 Anfrage -->
     <section class="pane" data-pane="order" hidden>
-      <h2>Entwurf an uns senden</h2>
-      <p class="hint" id="productHint">Wir prüfen deinen Entwurf, melden uns mit Preis und Liefertermin und lasern erst nach deiner Freigabe.</p>
-      <form id="orderForm" class="pane" style="padding:0">
-        <div class="field"><label for="oName">Name</label><input type="text" id="oName" required autocomplete="name"></div>
-        <div class="field"><label for="oEmail">E-Mail</label><input type="email" id="oEmail" autocomplete="email"></div>
-        <div class="field"><label for="oPhone">Telefon / WhatsApp</label><input type="tel" id="oPhone" required autocomplete="tel" placeholder="+49 …"></div>
-        <div class="field"><label for="oPiece">Material</label><select id="oPiece"></select></div>
-        <div class="two">
-          <div class="field"><label for="oSize">Größe (ca.)</label><input type="text" id="oSize" placeholder="z. B. 8 × 5 cm"></div>
-          <div class="field"><label for="oQty">Stückzahl</label><input type="number" id="oQty" min="1" value="1"></div>
-        </div>
-        <div class="field"><label for="oNotes">Anmerkungen</label><textarea id="oNotes" placeholder="Position der Gravur, Wunschtermin, Rückseite …"></textarea></div>
-        <button class="btn primary" type="submit">Anfrage senden</button>
+      <h2>Anfrage senden</h2>
+      <div class="price" id="priceBox"></div>
+      <form id="orderForm" class="pane" style="padding:0;gap:14px">
+        <div class="field"><label for="oName">Name *</label><input type="text" id="oName" required autocomplete="name"></div>
+        <div class="field"><label for="oEmail">E-Mail *</label><input type="email" id="oEmail" required autocomplete="email"></div>
+        <div class="field"><label for="oPhone">Telefon / WhatsApp</label><input type="tel" id="oPhone" autocomplete="tel" placeholder="optional"></div>
+        <div class="field"><label for="oItem">Was wird graviert?</label>
+          <select id="oItem"><option>Feuerzeug</option><option>Messer</option><option>Uhr</option><option>Schmuck / Anhänger</option><option>Werkzeug</option><option>Sonstiges</option></select></div>
+        <label class="check"><input type="checkbox" id="oBack"> Rückseite auch gravieren (+ 5 €)</label>
+        <div class="field"><label for="oNotes">Nachricht</label><textarea id="oNotes" placeholder="z. B. Text für die Rückseite, Wunschtermin …"></textarea></div>
+        <div class="field"><label for="oPartner">Partnercode</label><input type="text" id="oPartner" placeholder="optional"></div>
+        <button class="btn primary big" type="submit">Anfrage senden</button>
         <div id="orderStatus" class="status" hidden></div>
       </form>
-    </section>
-
-    <!-- Auswahl -->
-    <section class="pane" id="selPane" hidden>
-      <div class="selbox">
-        <h3 id="selTitle">Ausgewähltes Element</h3>
-        <div class="field">
-          <span class="lbl">Laser-Effekt</span>
-          <div class="seg" id="effectSeg"></div>
-          <p class="effdesc" id="effDesc"></p>
-        </div>
-        <div class="field"><label for="opacity">Intensität</label><input type="range" id="opacity" min="0.2" max="1" step="0.01" value="1"></div>
-        <div class="iconrow">
-          <button class="iconbtn" id="dupBtn" title="Duplizieren" aria-label="Duplizieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
-          <button class="iconbtn" id="flipBtn" title="Spiegeln" aria-label="Spiegeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M8 7 3 12l5 5zM16 7l5 5-5 5z"/></svg></button>
-          <button class="iconbtn" id="centerBtn" title="Zentrieren" aria-label="Zentrieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><rect x="7" y="7" width="10" height="10"/></svg></button>
-          <button class="iconbtn" id="upBtn" title="Nach vorne" aria-label="Nach vorne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-          <button class="iconbtn" id="downBtn" title="Nach hinten" aria-label="Nach hinten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></button>
-          <button class="iconbtn danger" id="delBtn" title="Löschen" aria-label="Löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
-        </div>
+      <div class="field">
+        <span class="lbl">So geht es weiter</span>
+        <ol class="process" start="2">
+          <li><strong>Angebot &amp; Entwurf:</strong> Wir prüfen deine Gestaltung und senden dir Preis und Entwurf.</li>
+          <li><strong>Stück einsenden:</strong> Bitte erst nach unserer Bestätigung.</li>
+          <li><strong>Gravur &amp; Rückversand.</strong></li>
+        </ol>
       </div>
     </section>
   </aside>
 
   <section class="stage" id="stage">
     <div class="stagebar">
-      <span class="meta" id="stageMeta">Elemente ziehen zum Verschieben, Ecken ziehen zum Vergrößern und Drehen</span>
-      <button class="btn sm ghost" id="newBtn">Neues Foto</button>
+      <span class="meta">Antippen zum Auswählen · ziehen zum Verschieben · Ecken zum Vergrößern</span>
+      <span class="pill" id="pricePill">10 €</span>
     </div>
     <div class="canvas-wrap" id="canvasWrap">
       <div class="canvas-holder"><canvas id="c"></canvas></div>
     </div>
     <div class="empty" id="empty">
       <div class="empty-card">
-        <h2>Starte mit einem Foto deines Werkstücks</h2>
-        <p>Edelstahl, Aluminium, Messing, Silber … fotografiere das Teil oder zieh das Bild hierher und füge Text, Logo oder Motiv hinzu.</p>
+        <h2>Foto deines Stücks</h2>
+        <p>Feuerzeug, Messer, Uhr oder Schmuck – fotografiere die Stelle oder zieh das Bild hierher.</p>
         <div class="row">
-          <label class="btn primary" for="camInput">Werkstück fotografieren</label>
-          <label class="btn" for="fileInput">Foto hochladen</label>
+          <label class="btn primary" for="camInput">Fotografieren</label>
+          <label class="btn" for="fileInput">Hochladen</label>
         </div>
-        <button class="btn sm ghost" data-sample="steel">Mit Edelstahl-Musterplatte testen</button>
+        <button class="btn sm ghost" data-sample="lighter">Mit Beispiel-Feuerzeug testen</button>
       </div>
     </div>
   </section>
 </main>
-
-<div class="modal" id="previewModal" hidden>
-  <div class="modal-card">
-    <h2>Dein Entwurf ist fertig</h2>
-    <img id="previewImg" alt="Vorschau des fertigen Entwurfs">
-    <p class="hint">Startet der Download nicht automatisch, lange auf das Bild drücken und „Bild sichern“ wählen.</p>
-    <div class="row"><button class="btn primary" id="previewOrder">Weiter zur Anfrage</button><button class="btn" id="previewClose">Schließen</button></div>
-  </div>
-</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -333,80 +307,71 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 
-/* ---------- Shop-Anbindung über URL-Parameter ----------
-   ?store=Shopname
-   &wa=49170xxxxxxx         WhatsApp-Nummer für Anfragen
-   &endpoint=https://...    URL, die die Anfrage als JSON (POST) empfängt
-   &product=Produktname     &sku=Artikelnummer
-   &material=steel|alu|brass|silver|titan|other
-   &demo=0                  ohne Beispielentwurf starten
+/* ---------- Einstellungen über URL-Parameter ----------
+   ?store=Shopname           &wa=49170xxxxxxx (WhatsApp)
+   &mail=info@…               &endpoint=https://… (JSON per POST)
+   &product=…  &sku=…         &item=lighter|knife|tag|watch
+   &demo=0                    ohne Beispiel starten
 -------------------------------------------------------- */
 const P = new URLSearchParams(location.search);
 const CFG = {
-  store: P.get('store') || 'Gravur-Studio',
+  store: P.get('store') || 'Premium Gravur',
   wa: (P.get('wa') || '').replace(/[^\d]/g,''),
+  mail: P.get('mail') || '',
   endpoint: P.get('endpoint') || '',
   product: P.get('product') || '',
   sku: P.get('sku') || '',
   inFrame: window.parent !== window
 };
 $('#storeName').textContent = CFG.store;
-document.title = CFG.store;
-if (CFG.product) $('#productHint').textContent = 'Produkt: ' + CFG.product + ' – wir prüfen deinen Entwurf und melden uns mit Preis und Liefertermin.';
 
-/* ---------- Laser-Effekte & Materialien ---------- */
+/* ---------- Preise (laut Preisliste) ---------- */
+const PRICE = { simple:10, detailed:15, back:5 };
+
+/* ---------- Laser-Effekte & Oberflächen ---------- */
 const EFFECTS = {
-  black:  { name:'Schwarz', dot:'#151515', color:'#141414', desc:'Schwarzmarkierung (Anlassen): tiefschwarz, Oberfläche bleibt glatt. Ideal für Edelstahl und Titan.' },
-  deep:   { name:'Tief',    dot:'linear-gradient(135deg,#777,#222)', color:'#3a3a3a', desc:'Tiefengravur: Material wird abgetragen – fühlbar und extrem langlebig. Für Schmuck, Messing und Werkzeug.' },
-  white:  { name:'Hell',    dot:'#eeeeee', color:'#ededed', desc:'Hellmarkierung: helle, silberne Gravur auf eloxiertem Aluminium oder beschichteten Flächen.' },
-  gold:   { name:'Gold',    dot:'linear-gradient(135deg,#f3dc84,#b0821f)', color:'#c39a33', desc:'Anlassfarbe Gold: farbige Markierung auf Edelstahl, ohne Materialabtrag.' },
-  blue:   { name:'Blau',    dot:'linear-gradient(135deg,#5b7fe0,#2a2f8f)', color:'#2f4fae', desc:'Anlassfarbe Blau: farbige Markierung auf Edelstahl und Titan, ohne Materialabtrag.' }
+  black: { name:'Schwarz', dot:'#151515', color:'#141414', desc:'Dunkle, glatte Markierung – ideal auf Edelstahl und Chrom.' },
+  deep:  { name:'Tief',    dot:'linear-gradient(135deg,#888,#222)', color:'#3a3a3a', desc:'Tiefengravur – fühlbar und sehr langlebig. Für Messing, Silber und Gold.' },
+  white: { name:'Hell',    dot:'#eeeeee', color:'#ededed', desc:'Helle Gravur – auf lackierten, beschichteten oder eloxierten Oberflächen.' }
 };
 const MATERIALS = {
-  steel:  { name:'Edelstahl',          eff:'black', hint:'Empfohlen: Schwarzmarkierung. Farbig (Gold, Blau) ebenfalls möglich.' },
-  alu:    { name:'Aluminium eloxiert', eff:'white', hint:'Empfohlen: Hellmarkierung – die Gravur erscheint hell auf dunklem Grund.' },
-  brass:  { name:'Messing / Kupfer',   eff:'deep',  hint:'Empfohlen: Tiefengravur.' },
-  silver: { name:'Silber / Gold',      eff:'deep',  hint:'Empfohlen: Tiefengravur – ideal für Ringe, Anhänger und Armbänder.' },
-  titan:  { name:'Titan',              eff:'blue',  hint:'Empfohlen: Anlassfarbe oder Schwarzmarkierung.' },
-  other:  { name:'Anderes Metall',     eff:'black', hint:'Wir beraten dich gern zum passenden Verfahren.' }
+  steel:  { name:'Edelstahl / Chrom', eff:'black', hint:'Die Gravur wird dunkel.' },
+  coated: { name:'Lackiert / farbig', eff:'white', hint:'Der Lack wird abgetragen – die Gravur wird hell.' },
+  brass:  { name:'Messing',           eff:'deep',  hint:'Tiefengravur empfohlen.' },
+  silver: { name:'Silber / Gold',     eff:'deep',  hint:'Tiefengravur empfohlen.' }
 };
-let curMat = MATERIALS[P.get('material')] ? P.get('material') : 'steel';
-let curEff = MATERIALS[curMat].eff;
+let curMat = 'steel', curEff = 'black';
 
-const mc = $('#matChips'), op = $('#oPiece');
-Object.entries(MATERIALS).forEach(([k,m]) => {
-  const b = document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=m.name; b.dataset.mat=k; mc.appendChild(b);
-  const o = document.createElement('option'); o.value=k; o.textContent=m.name; op.appendChild(o);
+/* ---------- Canvas ---------- */
+const L = 1000;
+let LH = 750, srcCanvas = null, baseImg = null, restoring = false;
+fabric.Object.prototype.set({
+  transparentCorners:false, cornerColor:'#ffffff', cornerStrokeColor:'#8c4a24', borderColor:'#8c4a24',
+  cornerSize:14, touchCornerSize:32, cornerStyle:'circle', borderScaleFactor:1.5, padding:6
 });
+fabric.Object.prototype.setControlsVisibility({ mt:false, mb:false, ml:false, mr:false }); // nur proportional skalieren
+const EXTRA = ['effect','kind'];
+const canvas = new fabric.Canvas('c', { preserveObjectStacking:true, backgroundColor:'#d9dadb', enableRetinaScaling:true });
+
+const mc = $('#matChips');
+Object.entries(MATERIALS).forEach(([k,m]) => { const b = document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=m.name; b.dataset.mat=k; mc.appendChild(b); });
 function setMaterial(k, applyAll){
   curMat = k; curEff = MATERIALS[k].eff;
   $$('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mat === k)));
-  $('#matHint').textContent = MATERIALS[k].hint; op.value = k;
-  if (applyAll && canvas.getObjects().length){ canvas.getObjects().forEach(o => applyEffect(o, curEff)); canvas.requestRenderAll(); snapshot(); }
+  $('#matHint').textContent = MATERIALS[k].hint;
+  if (applyAll){ canvas.getObjects().forEach(o => applyEffect(o, curEff)); canvas.requestRenderAll(); snapshot(); }
   syncSel();
 }
 mc.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setMaterial(b.dataset.mat, true); });
 
 const seg = $('#effectSeg');
 Object.entries(EFFECTS).forEach(([k,e]) => { const b = document.createElement('button'); b.type='button'; b.dataset.eff=k;
-  b.innerHTML = `<i style="background:${e.dot}"></i>${e.name}`; b.setAttribute('aria-pressed','false'); seg.appendChild(b); });
-
-/* ---------- Canvas ---------- */
-const L = 1000;
-let LH = 750;
-let srcCanvas = null, baseImg = null, restoring = false;
-
-fabric.Object.prototype.set({
-  transparentCorners:false, cornerColor:'#ffffff', cornerStrokeColor:'#8c4a24', borderColor:'#8c4a24',
-  cornerSize:14, touchCornerSize:30, cornerStyle:'circle', borderScaleFactor:1.5, padding:6
-});
-const EXTRA = ['effect','kind','patternId'];
-const canvas = new fabric.Canvas('c', { preserveObjectStacking:true, backgroundColor:'#d9dadb', enableRetinaScaling:true });
+  b.innerHTML = `<i style="background:${e.dot}"></i>${e.name}`; seg.appendChild(b); });
 
 function fit(){
   const wrap = $('#canvasWrap');
   const maxW = Math.max(240, wrap.clientWidth - 32);
-  const maxH = window.innerWidth < 860 ? window.innerHeight*0.6 : Math.max(260, wrap.clientHeight - 32);
+  const maxH = window.innerWidth < 860 ? window.innerHeight*0.55 : Math.max(260, wrap.clientHeight - 32);
   let w = maxW, h = w * LH / L;
   if (h > maxH){ h = maxH; w = h * L / LH; }
   canvas.setDimensions({ width: Math.round(w), height: Math.round(h) });
@@ -415,93 +380,32 @@ function fit(){
 }
 window.addEventListener('resize', fit);
 
-/* ---------- Foto laden ---------- */
+/* ---------- Foto ---------- */
 function toCanvas(img, max){
   const s = Math.min(1, max / Math.max(img.width, img.height));
-  const c = document.createElement('canvas');
-  c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return c;
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c;
 }
 function setBase(c){
-  const oldLH = LH;
-  srcCanvas = c;
-  LH = Math.round(L * c.height / c.width);
-  const fi = new fabric.Image(c, { selectable:false, evented:false });
-  fi.scaleX = fi.scaleY = L / c.width;
-  baseImg = fi;
-  canvas.setBackgroundImage(fi, applyFilters);
+  const oldLH = LH; srcCanvas = c; LH = Math.round(L * c.height / c.width);
+  const fi = new fabric.Image(c, { selectable:false, evented:false }); fi.scaleX = fi.scaleY = L / c.width; baseImg = fi;
+  canvas.setBackgroundImage(fi, canvas.requestRenderAll.bind(canvas));
   canvas.getObjects().forEach(o => { o.top = o.top * LH / oldLH; o.setCoords(); });
-  $('#empty').hidden = true;
-  fit();
+  $('#empty').hidden = true; fit();
 }
 function readImage(file, cb){
   if (!file || !file.type.startsWith('image/')) { toast('Das ist kein Bild. Bitte JPG oder PNG wählen.'); return; }
-  const url = URL.createObjectURL(file);
-  const img = new Image();
+  const url = URL.createObjectURL(file), img = new Image();
   img.onload = () => { cb(img); URL.revokeObjectURL(url); };
   img.onerror = () => toast('Das Bild konnte nicht geöffnet werden. Bitte ein anderes versuchen.');
   img.src = url;
 }
-function readFile(file){ readImage(file, img => { setBase(toCanvas(img, 2000)); toast('Foto geladen'); }); }
+function readFile(file){ readImage(file, img => { place = { cx:.5, cy:.5, w:.6 }; setBase(toCanvas(img, 2000)); toast('Foto geladen – jetzt gestalten'); showTab('design'); }); }
 ['#camInput','#fileInput'].forEach(id => $(id).addEventListener('change', e => { readFile(e.target.files[0]); e.target.value=''; }));
-
 const stage = $('#stage');
 ['dragenter','dragover'].forEach(ev => stage.addEventListener(ev, e => { e.preventDefault(); $('#empty').classList.add('drag'); }));
 ['dragleave','drop'].forEach(ev => stage.addEventListener(ev, e => { e.preventDefault(); $('#empty').classList.remove('drag'); }));
 stage.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
-document.addEventListener('paste', e => { const it = [...(e.clipboardData?.items||[])].find(i => i.type.startsWith('image/')); if (it) readFile(it.getAsFile()); });
-
-/* Musterstücke */
-function rand(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
-function brushed(x, W, H, r, alpha, n){
-  for (let i=0;i<n;i++){ const v = r()<.5?0:255; x.strokeStyle = `rgba(${v},${v},${v},${r()*alpha})`; x.lineWidth = .6 + r();
-    const y = r()*H; x.beginPath(); x.moveTo(0,y); x.lineTo(W,y + r()*3 - 1.5); x.stroke(); }
-}
-function sample(kind){
-  const W = 1600, H = 1000, c = document.createElement('canvas'); c.width = W; c.height = H;
-  const x = c.getContext('2d'), r = rand(11);
-  let g;
-  if (kind === 'steel'){
-    g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#e3e5e7'); g.addColorStop(.42,'#a9aeb3'); g.addColorStop(.55,'#d4d7da'); g.addColorStop(1,'#8c9196');
-    x.fillStyle = g; x.fillRect(0,0,W,H); brushed(x,W,H,r,.13,1400);
-  } else if (kind === 'alu'){
-    g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#2a2c30'); g.addColorStop(.5,'#1b1c1f'); g.addColorStop(1,'#26282c');
-    x.fillStyle = g; x.fillRect(0,0,W,H); brushed(x,W,H,r,.05,900);
-  } else if (kind === 'brass'){
-    g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#e8c873'); g.addColorStop(.45,'#b58c36'); g.addColorStop(.6,'#d9b45c'); g.addColorStop(1,'#9b7428');
-    x.fillStyle = g; x.fillRect(0,0,W,H); brushed(x,W,H,r,.1,1100);
-  } else {
-    g = x.createRadialGradient(W*.35,H*.3,50,W*.5,H*.5,W*.8); g.addColorStop(0,'#ffffff'); g.addColorStop(.35,'#d7dade'); g.addColorStop(.7,'#a4a9ae'); g.addColorStop(1,'#e6e8ea');
-    x.fillStyle = g; x.fillRect(0,0,W,H);
-    x.fillStyle='rgba(255,255,255,.35)'; x.beginPath(); x.ellipse(W*.7,H*.25,W*.35,H*.06,-.3,0,7); x.fill();
-  }
-  // Fase am Rand
-  x.strokeStyle='rgba(255,255,255,.5)'; x.lineWidth=10; x.strokeRect(5,5,W-10,H-10);
-  x.strokeStyle='rgba(0,0,0,.25)'; x.lineWidth=4; x.strokeRect(14,14,W-28,H-28);
-  setBase(c);
-  setMaterial(kind, true);
-  toast('Musterplatte geladen – probiere alle Werkzeuge daran aus');
-}
-$$('[data-sample]').forEach(b => b.addEventListener('click', () => sample(b.dataset.sample)));
-$('#newBtn').addEventListener('click', () => $('#fileInput').click());
-
-/* Foto-Filter */
-const F = fabric.Image.filters;
-let bw = false;
-function applyFilters(){
-  if (!baseImg) return;
-  baseImg.filters = [
-    new F.Brightness({ brightness: +$('#fBright').value }),
-    new F.Contrast({ contrast: +$('#fContrast').value }),
-    new F.Saturation({ saturation: +$('#fSat').value })
-  ];
-  if (bw) baseImg.filters.push(new F.Grayscale());
-  baseImg.applyFilters(); canvas.requestRenderAll();
-}
-['#fBright','#fContrast','#fSat'].forEach(id => $(id).addEventListener('input', applyFilters));
-$('#bwImg').addEventListener('click', () => { bw = !bw; applyFilters(); });
-$('#resetImg').addEventListener('click', () => { $('#fBright').value = $('#fContrast').value = $('#fSat').value = 0; bw = false; applyFilters(); });
 $('#rotateImg').addEventListener('click', () => {
   if (!srcCanvas) return;
   const c = document.createElement('canvas'); c.width = srcCanvas.height; c.height = srcCanvas.width;
@@ -509,93 +413,159 @@ $('#rotateImg').addEventListener('click', () => {
   setBase(c);
 });
 
-/* ---------- Effekte anwenden ---------- */
-function goldGrad(h){ return new fabric.Gradient({ type:'linear', gradientUnits:'pixels', coords:{x1:0,y1:-h/2,x2:0,y2:h/2},
-  colorStops:[{offset:0,color:'#f6e27a'},{offset:.45,color:'#c99a2e'},{offset:.55,color:'#b07f1f'},{offset:1,color:'#f0d478'}] }); }
-function blueGrad(h){ return new fabric.Gradient({ type:'linear', gradientUnits:'pixels', coords:{x1:0,y1:-h/2,x2:0,y2:h/2},
-  colorStops:[{offset:0,color:'#6d5bd0'},{offset:.5,color:'#2f4fae'},{offset:1,color:'#2a88c9'}] }); }
+/* ---------- Beispielstücke ---------- */
+function rand(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function table(x, W, H){ const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#e9e6e1'); g.addColorStop(1,'#cfcac2'); x.fillStyle=g; x.fillRect(0,0,W,H); }
+function chrome(x, a, b, vertical){
+  const g = vertical ? x.createLinearGradient(0,a,0,b) : x.createLinearGradient(a,0,b,0);
+  g.addColorStop(0,'#7f858b'); g.addColorStop(.18,'#d9dde0'); g.addColorStop(.4,'#f4f6f7'); g.addColorStop(.62,'#b7bcc1'); g.addColorStop(1,'#6e7379'); return g;
+}
+function brush(x, x0, y0, w, h, n, vertical){
+  const r = rand(5); x.save(); x.beginPath(); x.rect(x0,y0,w,h); x.clip();
+  for (let i=0;i<n;i++){ const v = r()<.5?0:255; x.strokeStyle=`rgba(${v},${v},${v},${r()*.12})`; x.lineWidth=.6+r(); x.beginPath();
+    if (vertical){ const X=x0+r()*w; x.moveTo(X,y0); x.lineTo(X+r()*2-1,y0+h); } else { const Y=y0+r()*h; x.moveTo(x0,Y); x.lineTo(x0+w,Y+r()*2-1); } x.stroke(); }
+  x.restore();
+}
+function rr(x, X, Y, w, h, r){ x.beginPath(); if (x.roundRect) x.roundRect(X,Y,w,h,r); else x.rect(X,Y,w,h); }
+const SAMPLES = {
+  lighter:{ item:'Feuerzeug', W:1000, H:1250, place:{ cy:.6, w:.32 }, draw(x,W,H){
+    table(x,W,H);
+    x.fillStyle='rgba(0,0,0,.18)'; x.beginPath(); x.ellipse(W/2,1190,260,26,0,0,7); x.fill();
+    rr(x,290,110,420,1060,46); x.fillStyle=chrome(x,290,710); x.fill(); brush(x,290,110,420,1060,700,true);
+    x.fillStyle='rgba(0,0,0,.45)'; x.fillRect(290,368,420,6); x.fillStyle='rgba(255,255,255,.6)'; x.fillRect(290,374,420,2);
+    x.fillStyle=chrome(x,700,730); rr(x,700,180,22,150,6); x.fill();
+    x.strokeStyle='rgba(0,0,0,.25)'; x.lineWidth=3; rr(x,290,110,420,1060,46); x.stroke();
+  }},
+  knife:{ item:'Messer', W:1600, H:800, place:{ cx:.4, cy:.53, w:.3 }, draw(x,W,H){
+    table(x,W,H);
+    x.fillStyle='rgba(0,0,0,.16)'; x.beginPath(); x.ellipse(800,600,700,30,0,0,7); x.fill();
+    x.beginPath(); x.moveTo(1080,300); x.lineTo(330,300); x.quadraticCurveTo(170,330,110,430); x.quadraticCurveTo(500,560,1080,520); x.closePath();
+    x.fillStyle=chrome(x,300,530,true); x.fill(); x.save(); x.clip(); brush(x,100,290,990,250,600,false); x.restore();
+    x.strokeStyle='rgba(0,0,0,.3)'; x.lineWidth=3; x.stroke();
+    x.fillStyle='#9aa0a6'; rr(x,1070,290,50,240,8); x.fill();
+    const g = x.createLinearGradient(0,300,0,520); g.addColorStop(0,'#6b3d1f'); g.addColorStop(.5,'#8a5530'); g.addColorStop(1,'#4d2a13');
+    x.fillStyle=g; rr(x,1120,305,400,210,60); x.fill();
+    x.fillStyle='#c9ccd0'; [1220,1420].forEach(cx => { x.beginPath(); x.arc(cx,410,14,0,7); x.fill(); });
+  }},
+  tag:{ item:'Schmuck / Anhänger', W:1100, H:1100, place:{ cy:.58, w:.3 }, draw(x,W,H){
+    table(x,W,H);
+    x.strokeStyle='#9da3a8'; x.lineWidth=8; for (let i=0;i<8;i++){ x.beginPath(); x.ellipse(550, 20+i*22, 10, 14, 0, 0, 7); x.stroke(); }
+    x.fillStyle='rgba(0,0,0,.18)'; rr(x,345,215,430,720,130); x.fill();
+    rr(x,330,190,440,720,130); x.fillStyle=chrome(x,330,770); x.fill(); brush(x,330,190,440,720,400,false);
+    x.strokeStyle='rgba(255,255,255,.7)'; x.lineWidth=6; rr(x,345,205,410,690,118); x.stroke();
+    x.fillStyle='#e9e6e1'; x.beginPath(); x.arc(550,250,24,0,7); x.fill(); x.strokeStyle='rgba(0,0,0,.35)'; x.lineWidth=3; x.stroke();
+  }},
+  watch:{ item:'Uhr', W:1100, H:1100, place:{ cy:.5, w:.5 }, draw(x,W,H){
+    table(x,W,H);
+    const g2 = x.createLinearGradient(0,0,0,H); g2.addColorStop(0,'#2b2b2b'); g2.addColorStop(1,'#151515'); x.fillStyle=g2;
+    rr(x,400,0,300,200,20); x.fill(); rr(x,400,900,300,200,20); x.fill();
+    const g = x.createRadialGradient(470,450,40,550,550,440); g.addColorStop(0,'#f7f8f9'); g.addColorStop(.6,'#bfc4c8'); g.addColorStop(1,'#7b8086');
+    x.fillStyle=g; x.beginPath(); x.arc(550,550,420,0,7); x.fill();
+    x.strokeStyle='rgba(0,0,0,.25)'; x.lineWidth=4; x.stroke();
+    x.strokeStyle='rgba(255,255,255,.7)'; x.lineWidth=3; x.beginPath(); x.arc(550,550,370,0,7); x.stroke();
+    x.fillStyle='rgba(0,0,0,.35)'; for (let i=0;i<4;i++){ const a=i*Math.PI/2+Math.PI/4; x.fillRect(550+Math.cos(a)*395-12, 550+Math.sin(a)*395-5, 24, 10); }
+  }}
+};
+let place = { cx:.5, cy:.5, w:.6 };
+function sample(kind){
+  const s = SAMPLES[kind], c = document.createElement('canvas'); c.width = s.W; c.height = s.H;
+  s.draw(c.getContext('2d'), s.W, s.H);
+  place = Object.assign({ cx:.5, cy:.5, w:.6 }, s.place);
+  canvas.getObjects().slice().forEach(o => canvas.remove(o));
+  setBase(c); setMaterial('steel', false);
+  $('#oItem').value = s.item; updPrice();
+}
+$$('[data-sample]').forEach(b => b.addEventListener('click', () => { sample(b.dataset.sample); toast('Beispiel geladen – jetzt gestalten'); showTab('design'); }));
 
+/* ---------- Effekte ---------- */
 function tint(o, color){
-  const src = o._mask || o.getElement();
-  if (!o._mask){ const m = document.createElement('canvas'); m.width = src.width; m.height = src.height; m.getContext('2d').drawImage(src,0,0); o._mask = m; }
+  if (!o._mask){ const src = o.getElement(), m = document.createElement('canvas'); m.width = src.width; m.height = src.height; m.getContext('2d').drawImage(src,0,0); o._mask = m; }
   const c = document.createElement('canvas'); c.width = o._mask.width; c.height = o._mask.height;
   const x = c.getContext('2d'); x.drawImage(o._mask,0,0); x.globalCompositeOperation='source-in'; x.fillStyle=color; x.fillRect(0,0,c.width,c.height);
   o.setElement(c);
 }
 function paint(o, color){
   if (o.kind === 'logo') return tint(o, color);
-  const set = t => {
-    if (t.fill && t.fill !== 'none' && t.fill !== 'transparent') t.set('fill', color);
-    if (t.stroke && t.stroke !== 'none') t.set('stroke', color);
-  };
+  const set = t => { if (t.fill && t.fill !== 'none' && t.fill !== 'transparent') t.set('fill', color); if (t.stroke && t.stroke !== 'none') t.set('stroke', color); };
   if (o.type === 'group') o.getObjects().forEach(set); else set(o);
 }
 function applyEffect(o, eff){
   eff = eff || o.effect || curEff; o.effect = eff;
-  const col = EFFECTS[eff].color;
-  o.set({ shadow:null, globalCompositeOperation:'source-over' });
-  if (o.kind === 'pattern') o.set('fill', new fabric.Pattern({ source: tile(o.patternId, col, 60), repeat:'repeat' }));
-  else paint(o, col);
-  switch(eff){
-    case 'black':
-      o.set({ globalCompositeOperation:'multiply' }); break;
-    case 'deep':
-      o.set({ shadow:new fabric.Shadow({ color:'rgba(255,255,255,.7)', offsetX:1.5, offsetY:2, blur:1 }) }); break;
-    case 'white':
-      o.set({ globalCompositeOperation:'screen', shadow:new fabric.Shadow({ color:'rgba(255,255,255,.35)', blur:3 }) }); break;
-    case 'gold':
-      if (o.type === 'text') o.set('fill', goldGrad(o.height||100));
-      o.set({ shadow:new fabric.Shadow({ color:'rgba(60,35,0,.35)', offsetX:1, offsetY:1, blur:2 }) }); break;
-    case 'blue':
-      if (o.type === 'text') o.set('fill', blueGrad(o.height||100));
-      o.set({ globalCompositeOperation:'multiply' }); break;
-  }
+  paint(o, EFFECTS[eff].color);
+  o.set({ shadow:null, globalCompositeOperation:'source-over', opacity: eff === 'black' ? .92 : 1 });
+  if (eff === 'black') o.set({ globalCompositeOperation:'multiply' });
+  if (eff === 'deep') o.set({ shadow:new fabric.Shadow({ color:'rgba(255,255,255,.75)', offsetX:1.5, offsetY:2, blur:1 }) });
+  if (eff === 'white') o.set({ globalCompositeOperation:'screen', shadow:new fabric.Shadow({ color:'rgba(255,255,255,.35)', blur:3 }) });
   o.dirty = true;
 }
+function placeNew(o, frac){
+  const w = L * (frac || place.w), h = LH * .4;
+  o.scale(Math.min(w / o.width, h / o.height));
+  const off = [0, .17, -.17][canvas.getObjects().length % 3] * Math.min(LH, L) * (place.w / .6); // nicht übereinander legen
+  o.set({ left: L * place.cx, top: LH * place.cy + off, originX:'center', originY:'center' });
+}
+function addObj(o){ applyEffect(o, curEff); canvas.add(o); canvas.setActiveObject(o); canvas.requestRenderAll(); updPrice(); }
 
-/* ---------- Schriften ---------- */
+/* ---------- Text ---------- */
 const FONTS = [
   { key:'Great Vibes', label:'Schreibschrift', w:400 },
   { key:'Dancing Script', label:'Handschrift', w:600 },
   { key:'Playfair Display', label:'Klassisch', w:600 },
-  { key:'Cinzel', label:'Antiqua', w:600 },
   { key:'Montserrat', label:'Modern', w:600 },
-  { key:'Oswald', label:'Kompakt', w:500 },
   { key:'Courier Prime', label:'Schreibmaschine', w:700 }
 ];
 let curFont = 'Great Vibes';
 const fl = $('#fontList');
 FONTS.forEach(f => { const b = document.createElement('button'); b.type='button';
   b.style.fontFamily = `"${f.key}", serif`; b.style.fontWeight = f.w;
-  b.innerHTML = `Anna &amp; Max<small>${f.label}</small>`;
-  b.dataset.font = f.key; b.setAttribute('aria-pressed', String(f.key === curFont)); fl.appendChild(b); });
+  b.innerHTML = `Anna &amp; Max<small>${f.label}</small>`; b.dataset.font = f.key; fl.appendChild(b); });
 const fontW = k => (FONTS.find(f => f.key === k) || {w:400}).w;
+function markFont(){ $$('#fontList button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.font === curFont))); }
+markFont();
 async function loadFont(f){ try { await document.fonts.load(`${fontW(f)} 80px "${f}"`, 'Anna Max'); } catch(_){} }
 fl.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
-  curFont = b.dataset.font; $$('#fontList button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  curFont = b.dataset.font; markFont();
   const o = canvas.getActiveObject();
-  if (o && o.type === 'text'){ await loadFont(curFont); o.set({ fontFamily:curFont, fontWeight:fontW(curFont) }); applyEffect(o); canvas.requestRenderAll(); snapshot(); }
+  if (o && o.type === 'text'){ await loadFont(curFont); o.set({ fontFamily:curFont, fontWeight:fontW(curFont) }); canvas.requestRenderAll(); snapshot(); }
 });
-
 async function addText(){
   const val = $('#textValue').value.trim(); if (!val){ toast('Bitte zuerst einen Text eingeben'); return; }
   await loadFont(curFont);
-  const t = new fabric.Text(val, { left:L/2, top:LH/2, originX:'center', originY:'center', fontFamily:curFont, fontWeight:fontW(curFont), fontSize:110, textAlign:'center' });
-  t.kind = 'text';
-  fitInside(t, .7); applyEffect(t, curEff); canvas.add(t); canvas.setActiveObject(t); canvas.requestRenderAll();
-  return t;
+  const t = new fabric.Text(val, { fontFamily:curFont, fontWeight:fontW(curFont), fontSize:120, textAlign:'center' });
+  t.kind = 'text'; placeNew(t); addObj(t); return t;
 }
 $('#addTextBtn').addEventListener('click', addText);
+$('#textValue').addEventListener('keydown', e => { if (e.key === 'Enter') addText(); });
 $('#textValue').addEventListener('input', e => {
   const o = canvas.getActiveObject();
-  if (o && o.type === 'text' && e.target.value.trim()){ o.set({ text:e.target.value }); applyEffect(o); canvas.requestRenderAll(); }
+  if (o && o.type === 'text' && e.target.value.trim()){ o.set({ text:e.target.value }); canvas.requestRenderAll(); }
 });
 $('#textValue').addEventListener('change', () => { if (canvas.getActiveObject()?.type === 'text') snapshot(); });
-$('#textValue').addEventListener('keydown', e => { if (e.key === 'Enter' && canvas.getActiveObject()?.type !== 'text') addText(); });
-function fitInside(o, frac){ const s = Math.min(1, L*frac/o.width, LH*frac/o.height); o.scale(s); }
 
-/* ---------- Logo ---------- */
+/* ---------- Motive ---------- */
+const ORN = [
+  { id:'heart', name:'Herz', svg:`<path fill="none" stroke="#000" stroke-width="5" d="M50 86S10 62 10 34a20 20 0 0 1 40-6a20 20 0 0 1 40 6c0 28-40 52-40 52z"/>` },
+  { id:'inf', name:'Unendlich', svg:`<path fill="none" stroke="#000" stroke-width="6" d="M50 50C42 36 30 32 22 36S10 48 14 56s14 12 22 8 14-14 14-14 6-10 14-14 18 0 22 8-2 18-10 20-20-2-28-14z"/>` },
+  { id:'rings', name:'Ringe', svg:`<g fill="none" stroke="#000" stroke-width="5"><circle cx="38" cy="54" r="22"/><circle cx="62" cy="54" r="22"/></g>` },
+  { id:'paw', name:'Pfote', svg:`<g fill="#000"><ellipse cx="50" cy="66" rx="20" ry="16"/><ellipse cx="24" cy="44" rx="8" ry="11" transform="rotate(-20 24 44)"/><ellipse cx="40" cy="28" rx="8" ry="11"/><ellipse cx="60" cy="28" rx="8" ry="11"/><ellipse cx="76" cy="44" rx="8" ry="11" transform="rotate(20 76 44)"/></g>` },
+  { id:'tree', name:'Lebensbaum', svg:`<g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><circle cx="50" cy="50" r="45"/><path d="M50 92V40M50 70L34 58M50 64L66 52M50 55L30 38M50 52L70 36M50 44L40 26M50 42L62 26M50 92c-8-5-17-5-26-1M50 92c8-5 17-5 26-1"/></g><g fill="#000">${[[34,58],[66,52],[30,38],[70,36],[40,26],[62,26],[50,38],[24,48],[76,46]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5"/>`).join('')}</g>` },
+  { id:'star', name:'Stern', svg:`<polygon fill="none" stroke="#000" stroke-width="4" points="50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38"/>` },
+  { id:'frameC', name:'Rahmen rund', svg:`<g fill="none" stroke="#000" stroke-width="2.5"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40" stroke-dasharray="1 5" stroke-linecap="round" stroke-width="3"/></g>` },
+  { id:'frameR', name:'Rahmen eckig', w:160, svg:`<g fill="none" stroke="#000" stroke-width="1.6"><rect x="4" y="4" width="152" height="92" rx="8"/><rect x="10" y="10" width="140" height="80" rx="4"/></g>` }
+];
+const og = $('#ornGrid');
+ORN.forEach(o => { const b = document.createElement('button'); b.type='button'; b.className='orn'; b.title=o.name; b.setAttribute('aria-label', o.name);
+  b.innerHTML = `<svg viewBox="0 0 ${o.w||100} ${o.h||100}">${o.svg.replace(/#000/g,'currentColor')}</svg>`;
+  b.addEventListener('click', () => addOrn(o)); og.appendChild(b); });
+function addOrn(o){ return new Promise(done => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${o.w||100} ${o.h||100}" width="${o.w||100}" height="${o.h||100}">${o.svg}</svg>`;
+  fabric.loadSVGFromString(svg, (objs, opts) => {
+    const g = fabric.util.groupSVGElements(objs, opts); g.kind = 'orn';
+    placeNew(g, o.w ? place.w * 1.4 : place.w * .6); addObj(g); done(g);
+  }); }); }
+
+/* ---------- Eigene Grafik ---------- */
 $('#logoInput').addEventListener('change', e => {
   const f = e.target.files[0]; e.target.value = '';
   readImage(f, img => {
@@ -605,122 +575,41 @@ $('#logoInput').addEventListener('change', e => {
     const alphaMode = transp > p.length/4 * 0.1;
     for (let i=0;i<p.length;i+=4){
       const lum = .299*p[i] + .587*p[i+1] + .114*p[i+2];
-      const a = alphaMode ? p[i+3] : 255 * Math.max(0, Math.min(1, (215 - lum) / 120));
-      p[i]=p[i+1]=p[i+2]=0; p[i+3]=a;
+      p[i+3] = alphaMode ? p[i+3] : 255 * Math.max(0, Math.min(1, (215 - lum) / 120));
+      p[i]=p[i+1]=p[i+2]=0;
     }
     x.putImageData(d,0,0);
-    const o = new fabric.Image(c, { left:L/2, top:LH/2, originX:'center', originY:'center' });
-    o.kind = 'logo'; fitInside(o, .5); applyEffect(o, curEff);
-    canvas.add(o); canvas.setActiveObject(o); canvas.requestRenderAll(); toast('Logo eingefügt');
+    const o = new fabric.Image(c); o.kind = 'logo'; placeNew(o); addObj(o); toast('Grafik eingefügt');
   });
 });
 
-/* ---------- Motive (SVG) ---------- */
-function petals(n, rx, ry, d){ let s=''; for (let i=0;i<n;i++) s += `<ellipse cx="50" cy="${50-d}" rx="${rx}" ry="${ry}" transform="rotate(${i*360/n} 50 50)"/>`; return s; }
-function starPts(n, R, r){ const p=[]; for (let i=0;i<n*2;i++){ const a = Math.PI*i/n - Math.PI/2, k = i%2?r:R; p.push((50+k*Math.cos(a)).toFixed(1)+','+(50+k*Math.sin(a)).toFixed(1)); } return p.join(' '); }
-const ORN = [
-  { id:'heart', name:'Herz', svg:`<path fill="none" stroke="#000" stroke-width="5" d="M50 86S10 62 10 34a20 20 0 0 1 40-6a20 20 0 0 1 40 6c0 28-40 52-40 52z"/>` },
-  { id:'inf', name:'Unendlich', svg:`<path fill="none" stroke="#000" stroke-width="6" d="M50 50C42 36 30 32 22 36S10 48 14 56s14 12 22 8 14-14 14-14 6-10 14-14 18 0 22 8-2 18-10 20-20-2-28-14z"/>` },
-  { id:'rings', name:'Ringe', svg:`<g fill="none" stroke="#000" stroke-width="5"><circle cx="38" cy="54" r="22"/><circle cx="62" cy="54" r="22"/><path d="M62 24l4-8h-8z" stroke-width="3"/></g>` },
-  { id:'rose', name:'Blüte', svg:`<g fill="none" stroke="#000" stroke-width="3">${petals(8,9,20,22)}<circle cx="50" cy="50" r="8"/></g>` },
-  { id:'rub', name:'Stern 8', svg:`<g fill="none" stroke="#000" stroke-width="4"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="14"/></g>` },
-  { id:'star12', name:'Stern', svg:`<g fill="none" stroke="#000" stroke-width="3"><polygon points="${starPts(12,46,30)}"/><polygon points="${starPts(6,26,15)}"/></g>` },
-  { id:'mandala', name:'Mandala', svg:`<g fill="none" stroke="#000" stroke-width="2.4"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/>${petals(16,4,10,40)}${petals(8,7,14,22)}<circle cx="50" cy="50" r="7"/></g>` },
-  { id:'branch', name:'Zweig', svg:`<g fill="none" stroke="#000" stroke-width="3"><path d="M10 80C35 70 60 45 90 15"/>${[[24,72,-30],[38,62,-50],[52,48,-30],[64,36,-55],[76,26,-30]].map(([x,y,a],i)=>`<ellipse cx="${x}" cy="${y-(i%2?-6:8)}" rx="4" ry="9" transform="rotate(${i%2?a+100:a} ${x} ${y})"/>`).join('')}</g>` },
-  { id:'corner', name:'Ecke', svg:`<g fill="none" stroke="#000" stroke-width="3"><path d="M6 94V40C6 20 20 6 40 6h54"/><path d="M16 94V44c0-16 12-28 28-28h50"/><path d="M28 60c0-18 14-32 32-32"/><circle cx="30" cy="30" r="6"/></g>` },
-  { id:'frameC', name:'Rahmen rund', svg:`<g fill="none" stroke="#000" stroke-width="2.5"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40" stroke-dasharray="1 5" stroke-linecap="round" stroke-width="3"/><circle cx="50" cy="50" r="35"/></g>` },
-  { id:'frameR', name:'Rahmen eckig', w:160, svg:`<g fill="none" stroke="#000" stroke-width="1.3"><rect x="4" y="4" width="152" height="92" rx="6"/><rect x="9" y="9" width="142" height="82" rx="3"/><circle cx="9" cy="9" r="3"/><circle cx="151" cy="9" r="3"/><circle cx="9" cy="91" r="3"/><circle cx="151" cy="91" r="3"/></g>` },
-  { id:'band', name:'Bordüre', w:200, h:40, svg:`<g fill="none" stroke="#000" stroke-width="2.5"><path d="M0 4H200M0 36H200"/>${Array.from({length:10},(_,i)=>`<path d="M${i*20} 20l10-10 10 10-10 10z"/><circle cx="${i*20+10}" cy="20" r="2.5" fill="#000"/>`).join('')}</g>` }
-];
-const og = $('#ornGrid');
-ORN.forEach(o => { const b = document.createElement('button'); b.type='button'; b.className='orn'; b.title=o.name; b.setAttribute('aria-label', o.name);
-  b.innerHTML = `<svg viewBox="0 0 ${o.w||100} ${o.h||100}">${o.svg.replace(/#000/g,'currentColor')}</svg>`;
-  b.addEventListener('click', () => addOrn(o)); og.appendChild(b); });
-
-function addOrn(o){ return new Promise(done => {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${o.w||100} ${o.h||100}" width="${o.w||100}" height="${o.h||100}">${o.svg}</svg>`;
-  fabric.loadSVGFromString(svg, (objs, opts) => {
-    const g = fabric.util.groupSVGElements(objs, opts);
-    g.set({ left:L/2, top:LH/2, originX:'center', originY:'center' });
-    g.kind = 'orn';
-    g.scale(Math.min(L, LH) * (o.w ? .55 : .35) / Math.max(g.width, g.height));
-    applyEffect(g, curEff); canvas.add(g); canvas.setActiveObject(g); canvas.requestRenderAll(); done(g);
-  }); }); }
-
-/* ---------- Flächenmuster ---------- */
-const PATS = {
-  diamond:{ name:'Rauten', draw(x,s,c){ x.strokeStyle=c; x.lineWidth=s*.06; x.beginPath(); x.moveTo(s/2,0); x.lineTo(s,s/2); x.lineTo(s/2,s); x.lineTo(0,s/2); x.closePath(); x.stroke(); } },
-  dots:{ name:'Punkte', draw(x,s,c){ x.fillStyle=c; [[.25,.25],[.75,.75]].forEach(([a,b])=>{ x.beginPath(); x.arc(a*s,b*s,s*.09,0,7); x.fill(); }); } },
-  carbon:{ name:'Carbon', draw(x,s,c){ x.fillStyle=c; for(let i=0;i<2;i++)for(let j=0;j<2;j++){ const h=s/2; if((i+j)%2){ for(let k=0;k<4;k++) x.fillRect(i*h+k*h/4,j*h,h/8,h); } else { for(let k=0;k<4;k++) x.fillRect(i*h,j*h+k*h/4,h,h/8); } } } },
-  waves:{ name:'Wellen', draw(x,s,c){ x.strokeStyle=c; x.lineWidth=s*.05; for(let r=0;r<2;r++){ x.beginPath(); const y=s*(.25+r*.5); x.moveTo(0,y); x.bezierCurveTo(s*.25,y-s*.2,s*.25,y+s*.2,s*.5,y); x.bezierCurveTo(s*.75,y-s*.2,s*.75,y+s*.2,s,y); x.stroke(); } } },
-  chevron:{ name:'Zickzack', draw(x,s,c){ x.strokeStyle=c; x.lineWidth=s*.07; for(let r=0;r<2;r++){ const y=s*(.3+r*.5); x.beginPath(); x.moveTo(0,y); x.lineTo(s/2,y-s*.22); x.lineTo(s,y); x.stroke(); } } },
-  scales:{ name:'Schuppen', draw(x,s,c){ x.strokeStyle=c; x.lineWidth=s*.05; [[0,0],[s,0],[s/2,s/2],[0,s],[s,s]].forEach(([a,b])=>{ x.beginPath(); x.arc(a,b,s/2,0,Math.PI); x.stroke(); }); } }
-};
-function tile(id, color, size){ const c = document.createElement('canvas'); c.width = c.height = size; PATS[id].draw(c.getContext('2d'), size, color); return c; }
-const pg = $('#patGrid');
-const mutedCol = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || '#756a5f';
-Object.entries(PATS).forEach(([id,p]) => { const b = document.createElement('button'); b.className='pat'; b.type='button';
-  b.style.backgroundImage = `url(${tile(id, mutedCol, 28).toDataURL()})`; b.innerHTML = `<span>${p.name}</span>`;
-  b.addEventListener('click', () => addPattern(id)); pg.appendChild(b); });
-function addPattern(id){
-  const r = new fabric.Rect({ left:L/2, top:LH/2, originX:'center', originY:'center', width:L*.6, height:LH*.4, strokeWidth:0 });
-  r.kind = 'pattern'; r.patternId = id;
-  applyEffect(r, curEff); canvas.add(r); canvas.setActiveObject(r); canvas.requestRenderAll();
-}
-
-/* ---------- Freihand ---------- */
-canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
-canvas.freeDrawingBrush.width = 8;
-const META = 'Elemente ziehen zum Verschieben, Ecken ziehen zum Vergrößern und Drehen';
-function setDrawing(on){
-  canvas.isDrawingMode = on; canvas.freeDrawingBrush.color = EFFECTS[curEff].color;
-  $('#drawToggle').textContent = on ? 'Zeichnen beenden' : 'Zeichnen starten';
-  $('#drawToggle').classList.toggle('primary', !on);
-  $('#stageMeta').textContent = on ? 'Zeichenmodus aktiv – zeichne direkt auf das Werkstück' : META;
-}
-$('#drawToggle').addEventListener('click', () => { if (!baseImg) sample('steel'); setDrawing(!canvas.isDrawingMode); });
-$('#brushSize').addEventListener('input', e => canvas.freeDrawingBrush.width = +e.target.value);
-canvas.on('path:created', e => { const p = e.path; p.kind='path'; applyEffect(p, curEff); canvas.requestRenderAll(); snapshot(); });
-
 /* ---------- Auswahl ---------- */
-const KIND = { text:'Ausgewählter Text', orn:'Ausgewähltes Motiv', pattern:'Ausgewähltes Muster', path:'Ausgewählte Zeichnung', logo:'Ausgewähltes Logo' };
+const KIND = { text:'Text', orn:'Motiv', logo:'Eigene Grafik' };
 function syncSel(){
   const o = canvas.getActiveObject();
-  const eff = o ? (o.effect || curEff) : curEff;
   $('#selPane').hidden = !o;
+  if (!o) return;
+  const eff = o.effect || curEff;
   $$('#effectSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.eff === eff)));
   $('#effDesc').textContent = EFFECTS[eff].desc;
-  if (!o) return;
-  $('#selTitle').textContent = o.type === 'activeSelection' ? 'Mehrere Elemente' : (KIND[o.kind] || 'Ausgewähltes Element');
-  $('#opacity').value = o.opacity;
-  if (o.type === 'text'){ $('#textValue').value = o.text; curFont = o.fontFamily; $$('#fontList button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.font === curFont))); }
+  $('#selTitle').textContent = o.type === 'activeSelection' ? 'Mehrere Elemente' : 'Ausgewählt: ' + (KIND[o.kind] || 'Element');
+  if (o.type === 'text'){ $('#textValue').value = o.text; curFont = o.fontFamily; markFont(); }
 }
 let demo = P.get('demo') !== '0';
-canvas.on('selection:created', syncSel); canvas.on('selection:updated', syncSel); canvas.on('selection:cleared', syncSel);
-canvas.on('selection:created', e => { if (!demo && e.selected?.[0]?.type === 'text') showTab('text'); });
-
+canvas.on('selection:created', () => { syncSel(); if (!demo) showTab('design'); });
+canvas.on('selection:updated', syncSel); canvas.on('selection:cleared', syncSel);
 seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-  curEff = b.dataset.eff;
-  canvas.getActiveObjects().forEach(o => applyEffect(o, curEff));
-  syncSel(); canvas.requestRenderAll(); snapshot(); });
-$('#opacity').addEventListener('input', e => { canvas.getActiveObjects().forEach(o => o.set('opacity', +e.target.value)); canvas.requestRenderAll(); });
-$('#opacity').addEventListener('change', snapshot);
-function removeSel(){ const a = canvas.getActiveObjects(); if (!a.length) return; a.forEach(o => canvas.remove(o)); canvas.discardActiveObject(); canvas.requestRenderAll(); }
+  canvas.getActiveObjects().forEach(o => applyEffect(o, b.dataset.eff)); syncSel(); canvas.requestRenderAll(); snapshot(); });
+function removeSel(){ const a = canvas.getActiveObjects(); if (!a.length) return; a.forEach(o => canvas.remove(o)); canvas.discardActiveObject(); canvas.requestRenderAll(); updPrice(); }
 $('#delBtn').addEventListener('click', removeSel);
-$('#dupBtn').addEventListener('click', () => { const o = canvas.getActiveObject(); if (!o || o.type==='activeSelection') return;
-  o.clone(cl => { cl.set({ left:o.left+30, top:o.top+30 }); EXTRA.forEach(k => cl[k] = o[k]); applyEffect(cl); canvas.add(cl); canvas.setActiveObject(cl); canvas.requestRenderAll(); }, EXTRA); });
-$('#flipBtn').addEventListener('click', () => { const o = canvas.getActiveObject(); if (o){ o.set('flipX', !o.flipX); canvas.requestRenderAll(); snapshot(); } });
-$('#centerBtn').addEventListener('click', () => { const o = canvas.getActiveObject(); if (o){ o.set({ originX:'center', originY:'center', left:L/2, top:LH/2 }); o.setCoords(); canvas.requestRenderAll(); snapshot(); } });
-$('#upBtn').addEventListener('click', () => { const o = canvas.getActiveObject(); if (o){ canvas.bringForward(o); snapshot(); } });
-$('#downBtn').addEventListener('click', () => { const o = canvas.getActiveObject(); if (o){ canvas.sendBackwards(o); snapshot(); } });
-
+$('#centerBtn').addEventListener('click', () => { const o = canvas.getActiveObject(); if (o){ o.set({ originX:'center', originY:'center', left:L*place.cx, top:LH*place.cy }); o.setCoords(); canvas.requestRenderAll(); snapshot(); } });
 document.addEventListener('keydown', e => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   if ((e.key === 'Delete' || e.key === 'Backspace') && !typing){ removeSel(); e.preventDefault(); }
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing){ e.shiftKey ? redo() : undo(); e.preventDefault(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing){ undo(); e.preventDefault(); }
 });
 
-/* ---------- Rückgängig / Wiederholen ---------- */
+/* ---------- Rückgängig ---------- */
 let hist = [], hi = -1;
 function snapshot(){
   if (restoring) return;
@@ -728,62 +617,83 @@ function snapshot(){
   if (hist[hi] === s) return;
   hist = hist.slice(0, hi + 1); hist.push(s); if (hist.length > 40) hist.shift(); hi = hist.length - 1; updHist();
 }
-function restore(s){
-  restoring = true;
-  fabric.util.enlivenObjects(JSON.parse(s), objs => {
-    canvas.getObjects().slice().forEach(o => canvas.remove(o));
-    objs.forEach(o => { if (o.kind === 'pattern') applyEffect(o); canvas.add(o); });
-    canvas.discardActiveObject(); canvas.requestRenderAll(); restoring = false; updHist(); syncSel();
+function undo(){
+  if (hi <= 0) return; hi--; restoring = true;
+  fabric.util.enlivenObjects(JSON.parse(hist[hi]), objs => {
+    canvas.getObjects().slice().forEach(o => canvas.remove(o)); objs.forEach(o => canvas.add(o));
+    canvas.discardActiveObject(); canvas.requestRenderAll(); restoring = false; updHist(); syncSel(); updPrice();
   });
 }
-function undo(){ if (hi > 0){ hi--; restore(hist[hi]); } }
-function redo(){ if (hi < hist.length - 1){ hi++; restore(hist[hi]); } }
-function updHist(){ $('#undoBtn').disabled = hi <= 0; $('#redoBtn').disabled = hi >= hist.length - 1; }
-$('#undoBtn').addEventListener('click', undo); $('#redoBtn').addEventListener('click', redo);
-canvas.on('object:added', () => { if (!canvas.isDrawingMode) snapshot(); });
-canvas.on('object:removed', snapshot); canvas.on('object:modified', snapshot);
+function updHist(){ $('#undoBtn').disabled = hi <= 0; }
+$('#undoBtn').addEventListener('click', undo);
+canvas.on('object:added', snapshot); canvas.on('object:removed', snapshot); canvas.on('object:modified', snapshot);
 
-/* ---------- Tabs ---------- */
-function showTab(t){
-  $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
-  $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== t);
-  if (t !== 'draw' && canvas.isDrawingMode) setDrawing(false);
+/* ---------- Preis ---------- */
+function calc(){
+  const detailed = canvas.getObjects().some(o => o.kind === 'logo');
+  const back = $('#oBack').checked ? PRICE.back : 0;
+  return { detailed, back, total: PRICE.simple + back, max: (detailed ? PRICE.detailed : PRICE.simple) + back };
 }
-$$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+function updPrice(){
+  const p = calc();
+  $('#pricePill').textContent = p.detailed ? `${p.total}–${p.max} €` : `${p.total} €`;
+  $('#priceBox').innerHTML =
+    `<div class="line"><span>${p.detailed ? 'Eigene Grafik (je nach Detailgrad)' : 'Name, Text oder Motiv'} · Vorderseite</span><span>${p.detailed ? `${PRICE.simple}–${PRICE.detailed}` : PRICE.simple} €</span></div>` +
+    (p.back ? `<div class="line"><span>Rückseite</span><span>+ ${p.back} €</span></div>` : '') +
+    `<div class="total"><span>Gravur</span><span>${p.detailed ? `${p.total}–${p.max}` : p.total} €</span></div>` +
+    `<small>Gravurfläche bis 11 × 11 cm. Den Endpreis bestätigen wir mit dem Entwurf. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</small>`;
+}
+$('#oBack').addEventListener('change', updPrice);
+
+/* ---------- Schritte ---------- */
+function showTab(t){
+  $$('.step').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== t);
+}
+$$('.step').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+$$('[data-go]').forEach(b => b.addEventListener('click', () => {
+  showTab(b.dataset.go);
+  if (window.innerWidth < 860) $('.panel').scrollIntoView({ behavior:'smooth' });
+}));
 
 /* ---------- Export ---------- */
-function exportPNG(){
+function exportImg(type){
   canvas.discardActiveObject(); canvas.requestRenderAll();
-  const target = srcCanvas ? Math.max(1200, srcCanvas.width) : 1600;
-  return canvas.toDataURL({ format:'png', multiplier: target / canvas.getWidth() });
+  return type === 'png'
+    ? canvas.toDataURL({ format:'png', multiplier: (srcCanvas ? Math.max(1200, srcCanvas.width) : 1600) / canvas.getWidth() })
+    : canvas.toDataURL({ format:'jpeg', quality:.85, multiplier: 1400 / canvas.getWidth() });
 }
-function exportJPG(){ canvas.discardActiveObject(); return canvas.toDataURL({ format:'jpeg', quality:.85, multiplier: 1400 / canvas.getWidth() }); }
 function download(data, name){ const a = document.createElement('a'); a.href = data; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
-
 $('#downloadBtn').addEventListener('click', () => {
-  if (!baseImg && !canvas.getObjects().length){ toast('Bitte zuerst ein Foto des Werkstücks hinzufügen'); return; }
-  const d = exportPNG(); download(d, 'gravur-entwurf.png');
-  $('#previewImg').src = d; $('#previewModal').hidden = false;
+  if (!baseImg){ toast('Bitte zuerst ein Foto hinzufügen'); return; }
+  download(exportImg('png'), 'gravur-entwurf.png'); toast('Entwurf gespeichert');
 });
-$('#previewClose').addEventListener('click', () => $('#previewModal').hidden = true);
-$('#previewOrder').addEventListener('click', () => { $('#previewModal').hidden = true; showTab('order'); $('#oName').focus(); });
-$('#orderTopBtn').addEventListener('click', () => { showTab('order'); if (window.innerWidth < 860) $('.panel').scrollIntoView({behavior:'smooth'}); setTimeout(() => $('#oName').focus(), 300); });
 
 /* ---------- Anfrage ---------- */
 $('#orderForm').addEventListener('submit', async e => {
   e.preventDefault();
   const st = $('#orderStatus');
-  if (!baseImg && !canvas.getObjects().length){ toast('Bitte erst das Werkstück fotografieren und gestalten'); showTab('photo'); return; }
+  if (!baseImg){ toast('Bitte zuerst ein Foto hinzufügen'); showTab('photo'); return; }
+  if (!canvas.getObjects().length){ toast('Bitte zuerst Text, Motiv oder Grafik hinzufügen'); showTab('design'); return; }
+  const p = calc();
   const order = {
     type:'nuaman-design-order',
     name: $('#oName').value.trim(), email: $('#oEmail').value.trim(), phone: $('#oPhone').value.trim(),
-    material: MATERIALS[op.value].name, size: $('#oSize').value.trim(), qty: +$('#oQty').value || 1, notes: $('#oNotes').value.trim(),
+    item: $('#oItem').value, surface: MATERIALS[curMat].name, backside: $('#oBack').checked,
+    partnerCode: $('#oPartner').value.trim(), notes: $('#oNotes').value.trim(),
+    price: { min: p.total, max: p.max },
     product: CFG.product, sku: CFG.sku,
     texts: canvas.getObjects().filter(o => o.type === 'text').map(o => ({ text:o.text, font:o.fontFamily, effect:EFFECTS[o.effect].name })),
     effects: [...new Set(canvas.getObjects().map(o => EFFECTS[o.effect]?.name).filter(Boolean))],
-    hasLogo: canvas.getObjects().some(o => o.kind === 'logo'),
-    image: exportJPG(), design: canvas.getObjects().map(o => o.toObject(EXTRA)), createdAt: new Date().toISOString()
+    hasOwnGraphic: p.detailed,
+    image: exportImg('jpg'), design: canvas.getObjects().map(o => o.toObject(EXTRA)), createdAt: new Date().toISOString()
   };
+  const summary = `Gravur-Anfrage\nName: ${order.name}\nE-Mail: ${order.email}` + (order.phone ? `\nTelefon: ${order.phone}` : '') +
+    `\nGegenstand: ${order.item} (${order.surface})` + (order.backside ? '\nRückseite: ja' : '') +
+    (order.texts.length ? `\nText: ${order.texts.map(t => `${t.text} (${t.font})`).join(' | ')}` : '') +
+    (order.hasOwnGraphic ? '\nEigene Grafik: ja' : '') +
+    `\nEffekt: ${order.effects.join(', ')}\nPreis: ${p.total === p.max ? p.total : p.total + '–' + p.max} €` +
+    (order.partnerCode ? `\nPartnercode: ${order.partnerCode}` : '') + (order.notes ? `\nNachricht: ${order.notes}` : '') + `\n(Entwurfsbild im Anhang)`;
   const done = [];
   if (CFG.inFrame){ try { window.parent.postMessage(order, '*'); done.push('shop'); } catch(_){} }
   if (CFG.endpoint){
@@ -791,37 +701,34 @@ $('#orderForm').addEventListener('submit', async e => {
       if (!r.ok) throw new Error(r.status); done.push('server');
     } catch(err){ st.hidden=false; st.className='status'; st.textContent='Senden gerade nicht möglich. Bitte Verbindung prüfen und erneut versuchen.'; return; }
   }
+  st.hidden = false; st.className = 'status ok';
+  if (done.length){ st.textContent = 'Danke! Deine Anfrage ist bei uns. Wir melden uns mit Angebot und Entwurf per E-Mail.'; return; }
+  download(order.image, 'gravur-entwurf.jpg');
   if (CFG.wa){
-    download(order.image, 'gravur-entwurf.jpg');
-    const msg = `Gravur-Anfrage\nName: ${order.name}\nTelefon: ${order.phone}` + (order.email ? `\nE-Mail: ${order.email}` : '') +
-      `\nMaterial: ${order.material}${order.size ? ' – ' + order.size : ''}\nStückzahl: ${order.qty}` +
-      (order.product ? `\nProdukt: ${order.product}` : '') +
-      (order.texts.length ? `\nText: ${order.texts.map(t => t.text).join(' | ')}` : '') +
-      (order.effects.length ? `\nEffekt: ${order.effects.join(', ')}` : '') +
-      (order.notes ? `\nAnmerkungen: ${order.notes}` : '') + `\n(Entwurfsbild im Anhang)`;
-    window.open(`https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}`, '_blank');
-    done.push('wa');
+    window.open(`https://wa.me/${CFG.wa}?text=${encodeURIComponent(summary)}`, '_blank');
+    st.textContent = 'Entwurf gespeichert und WhatsApp geöffnet. Bitte das Bild im Chat anhängen und senden.';
+  } else if (CFG.mail){
+    location.href = `mailto:${CFG.mail}?subject=${encodeURIComponent('Gravur-Anfrage ' + order.item)}&body=${encodeURIComponent(summary)}`;
+    st.textContent = 'Entwurf gespeichert und E-Mail geöffnet. Bitte das Bild anhängen und senden.';
+  } else {
+    st.className = 'status'; st.textContent = 'Entwurf auf deinem Gerät gespeichert. (Testmodus: noch kein Empfang eingerichtet)';
   }
-  st.hidden = false;
-  if (done.length){ st.className='status ok';
-    st.textContent = (done.length === 1 && done[0] === 'wa') ? 'Entwurf gespeichert und WhatsApp geöffnet. Bitte das Bild im Chat anhängen und senden.' : 'Danke! Deine Anfrage ist bei uns. Wir melden uns in Kürze unter ' + order.phone + '.'; }
-  else { download(order.image, 'gravur-entwurf.jpg'); st.className='status'; st.textContent='Entwurf auf deinem Gerät gespeichert. (Testmodus: Shop noch nicht verbunden)'; }
 });
 
 /* ---------- Hilfen ---------- */
 let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
 
 /* ---------- Start ---------- */
-setMaterial(curMat); fit(); snapshot(); updHist();
+setMaterial('steel'); fit(); snapshot(); updPrice();
+const startItem = SAMPLES[P.get('item')] ? P.get('item') : 'lighter';
+if (P.get('item') && !demo) sample(startItem);
 if (demo) {
   loadFont('Great Vibes').then(async () => {
-    sample('steel');
-    $('#textValue').value = 'Familie Weber';
-    const t = await addText(); t.set({ top: LH*0.48 }); t.setCoords();
-    const f = await addOrn(ORN.find(o => o.id === 'frameR'));
-    f.scaleToWidth(L*.82, true); f.set({ top:LH*.5 }); f.setCoords(); canvas.sendToBack(f);
-    canvas.discardActiveObject(); canvas.requestRenderAll(); hist = []; hi = -1; snapshot();
-    $('#textValue').value = 'Für immer'; demo = false; showTab('photo');
+    sample(startItem);
+    $('#textValue').value = 'Für Papa';
+    await addText();
+    canvas.discardActiveObject(); canvas.requestRenderAll(); hist = []; hi = -1; snapshot(); updHist();
+    demo = false; showTab('photo');
   });
 }
 if (CFG.inFrame){ const send = () => window.parent.postMessage({ type:'nuaman-height', height: document.documentElement.scrollHeight }, '*'); window.addEventListener('load', send); window.addEventListener('resize', send); }
