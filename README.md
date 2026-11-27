@@ -1,17 +1,24 @@
-# استوديو النقش
+# Gravur-Studio · استوديو النقش
 
-صفحة واحدة (`index.html`) يفتحها الزبون من الجوال أو الكمبيوتر، فيقدر:
+صفحة باللغة **الألمانية** (`index.html`) للنقش بالليزر الفايبر على المعادن: الزبون يصوّر قطعته، يضيف الاسم أو الشعار أو الزخرفة، يشوف كيف رح يطلع النقش على المعدن، ويرسل الطلب.
 
-1. **يصوّر قطعته** بكاميرا الجوال مباشرة أو يرفع صورتها، أو يجرّب على قطعة نموذجية (خشب، جلد، معدن، زجاج).
-2. **يعدّل الصورة**: سطوع، تباين، ألوان، تدوير، أبيض وأسود.
-3. **يكتب اسماً أو عبارة** بخطوط عربية (نسخ، رقعة، كوفي، عريض، حديث) وإنجليزية.
-4. **يضيف زخارف ونقوش**: نجمة ثمانية، وردة، ماندالا، هلال، قلب، غصن، أركان، إطارات، شريط، قوس، ونقشات متكررة تغطي مساحة كاملة.
-5. **يرسم بإصبعه** رسمة أو توقيعاً.
-6. **يختار طريقة التنفيذ** لكل عنصر ليعرف كيف سيظهر على القطعة: عادي، محفور، حرق ليزر، بارز، ذهبي.
-7. يحرّك ويكبّر ويدوّر وينسخ ويحذف أي عنصر، ويتراجع عن أي خطوة.
-8. **يحفظ صورة التصميم** أو **يرسل الطلب** مباشرة للمتجر.
+النسخة العربية القديمة محفوظة في `ar.html`.
 
-ما تحتاج خادماً ولا قاعدة بيانات. كل شيء يعمل داخل متصفح الزبون.
+## الجديد بالنسخة الألمانية (خاص بالليزر الفايبر)
+
+- **اختيار المعدن**: Edelstahl، Aluminium eloxiert، Messing/Kupfer، Silber/Gold، Titan، Anderes Metall. كل معدن بيختار تلقائياً طريقة النقش المناسبة إله.
+- **تأثيرات الليزر** (بدل الألوان): 
+  - Schwarz: نقش أسود (Annealing) على الستانلس والتيتانيوم
+  - Tief: حفر عميق (Tiefengravur) للمجوهرات والنحاس
+  - Hell: نقش فاتح/فضي على الألمنيوم المؤكسد
+  - Gold / Blau: ألوان التلدين (Anlassfarben) على الستانلس والتيتانيوم
+  - وتحت كل تأثير شرح قصير بالألماني للزبون.
+- **رفع شعار (Logo)**: الخلفية البيضاء أو الشفافة بتنشال تلقائياً، والشعار بياخد شكل النقش.
+- **خطوط لاتينية**: Schreibschrift، Handschrift، Klassisch، Antiqua، Modern، Kompakt، Schreibmaschine.
+- **قطع تجريبية معدنية**: ستانلس مصقول، ألمنيوم أسود، نحاس أصفر، فضة.
+- **نموذج الطلب**: الاسم، الإيميل، الهاتف، المعدن، المقاس، **عدد القطع**، ملاحظات.
+
+إعداد إضافي بالرابط: `&material=steel|alu|brass|silver|titan|other` لتحديد المعدن مسبقاً حسب المنتج.
 
 ---
 
@@ -28,17 +35,17 @@
 
 | الإعداد | مثال | الوظيفة |
 |---|---|---|
-| `store` | `?store=متجر نعمان` | اسم المتجر في أعلى الصفحة |
-| `wa` | `&wa=9665XXXXXXXX` | رقم واتساب يستقبل الطلبات (بالصيغة الدولية بدون +) |
+| `store` | `?store=Lasergravur Weber` | اسم المتجر في أعلى الصفحة |
+| `wa` | `&wa=49170XXXXXXX` | رقم واتساب يستقبل الطلبات (بالصيغة الدولية بدون +، مثلاً 49170…) |
 | `endpoint` | `&endpoint=https://...` | رابط يستقبل الطلب كاملاً بصيغة JSON (Zapier, Make, Google Apps Script…) |
-| `product` | `&product=لوحة خشب محفورة` | اسم المنتج يظهر في الطلب |
-| `sku` | `&sku=WOOD-30x20` | رمز المنتج |
+| `product` | `&product=Schlüsselanhänger محفورة` | اسم المنتج يظهر في الطلب |
+| `sku` | `&sku=KA-01` | رمز المنتج |
 | `demo` | `&demo=0` | فتح الصفحة فارغة بدون التصميم التجريبي |
 
 مثال كامل:
 
 ```
-https://USERNAME.github.io/nuaman/?store=متجر نعمان&wa=9665XXXXXXXX&product=لوحة خشب&demo=0
+https://USERNAME.github.io/nuaman/?store=Lasergravur Weber&wa=49170XXXXXXX&product=Schlüsselanhänger&demo=0
 ```
 
 ### كيف يصل الطلب؟
@@ -54,9 +61,9 @@ https://USERNAME.github.io/nuaman/?store=متجر نعمان&wa=9665XXXXXXXX&pro
 في وصف المنتج أو في القائمة أضف زراً يفتح الرابط:
 
 ```html
-<a href="https://USERNAME.github.io/nuaman/?store=متجر نعمان&wa=9665XXXXXXXX&product=لوحة خشب"
+<a href="https://USERNAME.github.io/nuaman/?store=Lasergravur Weber&wa=49170XXXXXXX&product=Schlüsselanhänger"
    style="display:inline-block;background:#8c4a24;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">
-  صمّم نقشك على قطعتك
+  Jetzt Gravur gestalten
 </a>
 ```
 
@@ -65,7 +72,7 @@ https://USERNAME.github.io/nuaman/?store=متجر نعمان&wa=9665XXXXXXXX&pro
 في المنصات التي تسمح بكود HTML مخصص (Shopify، WooCommerce/WordPress، وصفحات سلة وزد التي تقبل HTML):
 
 ```html
-<iframe id="naqsh" src="https://USERNAME.github.io/nuaman/?store=متجر نعمان&product=لوحة خشب"
+<iframe id="naqsh" src="https://USERNAME.github.io/nuaman/?store=Lasergravur Weber&product=Schlüsselanhänger"
         style="width:100%;height:900px;border:0" allow="camera"></iframe>
 <script>
   window.addEventListener('message', function (e) {
@@ -83,21 +90,25 @@ https://USERNAME.github.io/nuaman/?store=متجر نعمان&wa=9665XXXXXXXX&pro
 </script>
 ```
 
-> ملاحظة: في سلة وزد غالباً لا يُسمح بسكربتات داخل وصف المنتج، فالطريقة ١ (زر برابط) هي الأنسب هناك مع واتساب أو `endpoint`.
+> ملاحظة: إذا متجرك ما بيسمح بسكربتات داخل وصف المنتج (متل كتير من قوالب Etsy وeBay)، استعمل الطريقة ١ (زر برابط) مع واتساب أو `endpoint`.
 
 ### محتوى الطلب
 
 ```json
 {
   "type": "nuaman-design-order",
-  "name": "اسم الزبون",
-  "phone": "+9665...",
-  "piece": "خشب",
-  "size": "30×20 سم",
-  "notes": "حفر ليزر",
-  "product": "لوحة خشب",
-  "sku": "WOOD-30x20",
-  "texts": [{ "text": "بيت العائلة", "font": "Aref Ruqaa", "effect": "engrave" }],
+  "name": "Anna Weber",
+  "phone": "+49 170 ...",
+  "email": "kunde@example.de",
+  "material": "Edelstahl",
+  "size": "8 × 5 cm",
+  "qty": 2,
+  "notes": "Rückseite gravieren",
+  "product": "Schlüsselanhänger",
+  "sku": "KA-01",
+  "texts": [{ "text": "Familie Weber", "font": "Great Vibes", "effect": "Schwarz" }],
+  "effects": ["Schwarz"],
+  "hasLogo": false,
   "image": "data:image/jpeg;base64,...",
   "design": [ ... ],
   "createdAt": "2026-11-27T20:00:00.000Z"
@@ -107,4 +118,4 @@ https://USERNAME.github.io/nuaman/?store=متجر نعمان&wa=9665XXXXXXXX&pro
 ## تعديل الشكل
 
 - الألوان في أول ملف `index.html` داخل `:root` (مثل `--accent` للون الأساسي).
-- الزخارف في المصفوفة `ORN`، والنقشات المتكررة في `PATS`، والخطوط في `FONTS`. أي زخرفة SVG تُضاف بسطر واحد.
+- الزخارف في `ORN`، النقشات في `PATS`، الخطوط في `FONTS`، تأثيرات الليزر في `EFFECTS`، والمعادن في `MATERIALS`.

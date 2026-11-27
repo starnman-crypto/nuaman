@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استوديو النقش</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Great+Vibes&family=Lalezar&family=Playfair+Display:wght@600&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Layout: workbench — tool panel on the right (RTL start), the photographed piece on a wide stage beside it; stacks on phones. */
+:root{
+  --bg:#efe9e1;        /* sanded plaster */
+  --surface:#fbf8f4;
+  --surface-2:#f4eee6;
+  --ink:#26201b;
+  --muted:#756a5f;
+  --line:#ddd3c6;
+  --accent:#8c4a24;    /* walnut / copper */
+  --accent-ink:#fffaf5;
+  --accent-soft:#f1e1d4;
+  --brass:#a7802d;
+  --stage:#e4dcd0;
+  --ok:#2f7a4b;
+  --font-display:"Reem Kufi","Cairo",system-ui,sans-serif;
+  --font-body:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16120f;--surface:#201a16;--surface-2:#28211c;--ink:#f1e8de;--muted:#a99a8b;--line:#3a3029;
+  --accent:#d38b58;--accent-ink:#1b130d;--accent-soft:#3a281c;--brass:#d2ad5c;--stage:#0f0c0a;--ok:#6fc28f;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16120f;--surface:#201a16;--surface-2:#28211c;--ink:#f1e8de;--muted:#a99a8b;--line:#3a3029;
+  --accent:#d38b58;--accent-ink:#1b130d;--accent-soft:#3a281c;--brass:#d2ad5c;--stage:#0f0c0a;--ok:#6fc28f;color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:36px;height:36px;flex:none}
+.brand h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:1.35rem;line-height:1.2}
+.brand small{display:block;color:var(--muted);font-size:.8rem}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);
+  border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:.9rem;min-height:40px;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--surface-2);border-color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:34px;padding:5px 10px;font-size:.82rem}
+.btn svg{width:18px;height:18px;flex:none}
+
+.app{display:grid;grid-template-columns:340px minmax(0,1fr);gap:0;min-height:calc(100% - 64px)}
+.panel{background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:2}
+.tab{border:0;background:none;padding:10px 4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:.78rem;color:var(--muted);border-bottom:2px solid transparent}
+.tab svg{width:22px;height:22px}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.pane{padding:16px;display:flex;flex-direction:column;gap:16px}
+.pane h2{margin:0;font-family:var(--font-display);font-size:1.05rem;font-weight:700}
+.hint{margin:0;color:var(--muted);font-size:.85rem}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.lbl{font-size:.82rem;font-weight:600;color:var(--muted)}
+.field input[type=text],.field input[type=tel],.field select,.field textarea{
+  width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:9px 11px}
+.field textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>.grow{flex:1;min-width:0}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface-2);cursor:pointer}
+
+.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent)}
+
+.grid-orn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.orn{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);cursor:pointer;padding:8px;color:var(--ink);display:grid;place-items:center}
+.orn:hover{border-color:var(--accent);color:var(--accent)}
+.orn svg{width:100%;height:100%}
+.grid-pat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pat{aspect-ratio:1.4;border:1px solid var(--line);border-radius:8px;cursor:pointer;background-color:var(--surface-2);background-size:auto;padding:0;overflow:hidden;position:relative}
+.pat span{position:absolute;inset:auto 0 0 0;background:var(--surface);font-size:.72rem;padding:2px;text-align:center}
+.pat:hover{border-color:var(--accent)}
+
+.seg{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface-2);padding:8px 2px;font-size:.78rem;cursor:pointer;border-inline-start:1px solid var(--line)}
+.seg button:first-child{border-inline-start:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+
+.fontlist{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fontlist button{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:6px;cursor:pointer;font-size:1.05rem;line-height:1.4}
+.fontlist button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+.selbox{border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:12px;background:var(--surface-2)}
+.selbox h3{margin:0;font-size:.9rem}
+.iconrow{display:flex;gap:6px;flex-wrap:wrap}
+.iconbtn{width:38px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+.iconbtn svg{width:18px;height:18px}
+.iconbtn.danger:hover{border-color:#b3402a;color:#b3402a}
+
+.stage{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--stage);
+  background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb,var(--muted) 22%,transparent) 1px, transparent 0);background-size:18px 18px}
+.stagebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px}
+.stagebar .meta{font-size:.82rem;color:var(--muted)}
+.canvas-wrap{flex:1;display:grid;place-items:center;padding:8px 16px 24px;min-height:320px}
+.canvas-holder{box-shadow:0 10px 30px rgba(30,18,8,.18),0 0 0 1px var(--line);border-radius:4px;overflow:hidden;background:var(--surface);max-width:100%}
+
+.empty{position:absolute;inset:56px 16px 24px;display:grid;place-items:center;pointer-events:none}
+.empty-card{pointer-events:auto;background:var(--surface);border:1.5px dashed var(--muted);border-radius:14px;padding:28px 22px;max-width:440px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.empty-card h2{margin:0;font-family:var(--font-display);font-size:1.4rem}
+.empty-card p{margin:0;color:var(--muted)}
+.empty-card .row{justify-content:center}
+.empty.drag .empty-card{border-color:var(--accent);background:var(--accent-soft)}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(20px);opacity:0;
+  background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;transition:.25s;pointer-events:none;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.modal{position:fixed;inset:0;background:rgba(20,12,6,.55);display:grid;place-items:center;padding:16px;z-index:40}
+.modal-card{background:var(--surface);border-radius:14px;max-width:520px;width:100%;padding:20px;display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow:auto}
+.modal-card img{border-radius:8px;border:1px solid var(--line);background:var(--stage)}
+.modal-card h2{margin:0;font-family:var(--font-display)}
+
+.status{font-size:.85rem;padding:8px 10px;border-radius:8px;background:var(--accent-soft)}
+.status.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+
+@media (max-width: 860px){
+  .app{grid-template-columns:1fr}
+  .stage{order:1}
+  .canvas-wrap{min-height:0;padding-bottom:16px}
+  .panel{order:2;border-left:0;border-top:1px solid var(--line)}
+  .top .hide-sm{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="5"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="12" stroke="var(--brass)"/></g></svg>
+    <div>
+      <h1 id="storeName">استوديو النقش</h1>
+      <small>صوّر قطعتك وصمّم نقشك قبل الطلب</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn ghost sm" id="undoBtn" title="تراجع (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 7h-6V1M8 7a9 9 0 1 1-2 9"/></svg><span class="hide-sm">تراجع</span></button>
+    <button class="btn ghost sm" id="redoBtn" title="إعادة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 7h-6V1M8 7a9 9 0 1 1-2 9" transform="scale(-1 1) translate(-24 0)"/></svg><span class="hide-sm">إعادة</span></button>
+    <button class="btn sm" id="downloadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>حفظ الصورة</button>
+    <button class="btn primary sm" id="orderTopBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>اطلب التصميم</button>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="panel">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>القطعة</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>كتابة</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/></svg>نقوش</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20c4-1 5-6 9-6s3 4 7 2M15 4l5 5-8 8H7v-5z"/></svg>رسم حر</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4 10-10"/></svg>الطلب</button>
+    </div>
+
+    <!-- القطعة -->
+    <section class="pane" data-pane="photo">
+      <h2>صورة القطعة</h2>
+      <p class="hint">صوّر القطعة من الأمام بإضاءة جيدة وخلفية سادة، أو ارفع صورة جاهزة.</p>
+      <div class="row">
+        <label class="btn primary grow" for="camInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>صوّر الآن</label>
+        <label class="btn grow" for="fileInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></svg>ارفع صورة</label>
+      </div>
+      <input id="camInput" type="file" accept="image/*" capture="environment" hidden>
+      <input id="fileInput" type="file" accept="image/*" hidden>
+      <div class="field">
+        <span class="lbl">أو جرّب على قطعة نموذجية</span>
+        <div class="row">
+          <button class="btn sm" data-sample="wood">لوح خشب</button>
+          <button class="btn sm" data-sample="leather">جلد</button>
+          <button class="btn sm" data-sample="metal">معدن</button>
+          <button class="btn sm" data-sample="glass">زجاج</button>
+        </div>
+      </div>
+      <div class="selbox" id="photoAdjust">
+        <h3>تعديل الصورة</h3>
+        <div class="field"><label for="fBright">السطوع</label><input type="range" id="fBright" min="-0.5" max="0.5" step="0.01" value="0"></div>
+        <div class="field"><label for="fContrast">التباين</label><input type="range" id="fContrast" min="-0.5" max="0.5" step="0.01" value="0"></div>
+        <div class="field"><label for="fSat">تشبّع الألوان</label><input type="range" id="fSat" min="-1" max="1" step="0.01" value="0"></div>
+        <div class="row">
+          <button class="btn sm" id="rotateImg">تدوير ٩٠°</button>
+          <button class="btn sm" id="bwImg">أبيض وأسود</button>
+          <button class="btn sm ghost" id="resetImg">إرجاع الأصل</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- كتابة -->
+    <section class="pane" data-pane="text" hidden>
+      <h2>كتابة اسم أو عبارة</h2>
+      <div class="field">
+        <label for="textValue">النص</label>
+        <input type="text" id="textValue" value="بسم الله" maxlength="80">
+      </div>
+      <div class="field">
+        <span class="lbl">الخط</span>
+        <div class="fontlist" id="fontList"></div>
+      </div>
+      <button class="btn primary" id="addTextBtn">+ أضف النص على القطعة</button>
+      <p class="hint">لتعديل نص موجود: اضغط عليه في الصورة ثم غيّر النص أو الخط من هنا.</p>
+    </section>
+
+    <!-- نقوش -->
+    <section class="pane" data-pane="orn" hidden>
+      <h2>زخارف ونقوش</h2>
+      <div class="grid-orn" id="ornGrid"></div>
+      <div class="field">
+        <span class="lbl">نقشة متكررة (تغطي مساحة)</span>
+        <div class="grid-pat" id="patGrid"></div>
+      </div>
+    </section>
+
+    <!-- رسم -->
+    <section class="pane" data-pane="draw" hidden>
+      <h2>رسم حر</h2>
+      <p class="hint">ارسم بإصبعك أو بالماوس مباشرة على القطعة، مثل توقيع أو رسمة طفل.</p>
+      <button class="btn primary" id="drawToggle">ابدأ الرسم</button>
+      <div class="field"><label for="brushSize">سماكة الخط</label><input type="range" id="brushSize" min="2" max="40" value="8"></div>
+    </section>
+
+    <!-- الطلب -->
+    <section class="pane" data-pane="order" hidden>
+      <h2>إرسال التصميم للمتجر</h2>
+      <p class="hint" id="productHint">املأ بياناتك وأرسل التصميم، وسيتواصل معك فريقنا لتأكيد التفاصيل والسعر.</p>
+      <form id="orderForm" class="pane" style="padding:0">
+        <div class="field"><label for="oName">الاسم</label><input type="text" id="oName" required autocomplete="name"></div>
+        <div class="field"><label for="oPhone">رقم الجوال / واتساب</label><input type="tel" id="oPhone" required autocomplete="tel" dir="ltr" placeholder="+9665xxxxxxxx"></div>
+        <div class="field"><label for="oPiece">نوع القطعة</label>
+          <select id="oPiece"><option>خشب</option><option>جلد</option><option>معدن / فضة</option><option>زجاج / كريستال</option><option>قماش / ملابس</option><option>أخرى</option></select></div>
+        <div class="field"><label for="oSize">المقاس التقريبي</label><input type="text" id="oSize" placeholder="مثال: ٣٠×٢٠ سم"></div>
+        <div class="field"><label for="oNotes">ملاحظات</label><textarea id="oNotes" placeholder="لون النقش، طريقة التنفيذ (حفر ليزر، حفر يدوي، طباعة)…"></textarea></div>
+        <button class="btn primary" type="submit">إرسال الطلب</button>
+        <div id="orderStatus" class="status" hidden></div>
+      </form>
+    </section>
+
+    <!-- خصائص العنصر المحدد -->
+    <section class="pane" id="selPane" hidden>
+      <div class="selbox">
+        <h3 id="selTitle">العنصر المحدد</h3>
+        <div class="field">
+          <span class="lbl">طريقة التنفيذ</span>
+          <div class="seg" id="effectSeg">
+            <button data-eff="none" aria-pressed="true">عادي</button>
+            <button data-eff="engrave" aria-pressed="false">محفور</button>
+            <button data-eff="burn" aria-pressed="false">حرق ليزر</button>
+            <button data-eff="emboss" aria-pressed="false">بارز</button>
+            <button data-eff="gold" aria-pressed="false">ذهبي</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">اللون</span>
+          <div class="row"><div class="swatches" id="swatches"></div><input type="color" id="colorPick" value="#3b2414" aria-label="لون مخصص"></div>
+        </div>
+        <div class="field"><label for="opacity">الشفافية</label><input type="range" id="opacity" min="0.1" max="1" step="0.01" value="1"></div>
+        <div class="iconrow">
+          <button class="iconbtn" id="dupBtn" title="نسخ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+          <button class="iconbtn" id="flipBtn" title="عكس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M8 7 3 12l5 5zM16 7l5 5-5 5z"/></svg></button>
+          <button class="iconbtn" id="centerBtn" title="توسيط"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><rect x="7" y="7" width="10" height="10"/></svg></button>
+          <button class="iconbtn" id="upBtn" title="للأمام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+          <button class="iconbtn" id="downBtn" title="للخلف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></button>
+          <button class="iconbtn danger" id="delBtn" title="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <section class="stage" id="stage">
+    <div class="stagebar">
+      <span class="meta" id="stageMeta">اسحب العناصر لتحريكها، واستخدم الزوايا للتكبير والتدوير</span>
+      <button class="btn sm ghost" id="newBtn">صورة جديدة</button>
+    </div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <div class="canvas-holder"><canvas id="c"></canvas></div>
+    </div>
+    <div class="empty" id="empty">
+      <div class="empty-card">
+        <h2>ابدأ بصورة قطعتك</h2>
+        <p>خشب، جلد، معدن، زجاج… صوّرها بالجوال أو اسحب صورتها هنا، ثم أضف الاسم والنقش الذي تريده.</p>
+        <div class="row">
+          <label class="btn primary" for="camInput">صوّر القطعة</label>
+          <label class="btn" for="fileInput">ارفع صورة</label>
+        </div>
+        <button class="btn sm ghost" data-sample="wood">جرّب على لوح خشب نموذجي</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="previewModal" hidden>
+  <div class="modal-card">
+    <h2>تصميمك جاهز</h2>
+    <img id="previewImg" alt="معاينة التصميم النهائي">
+    <p class="hint" id="previewHint">اضغط مطولاً على الصورة واختر «حفظ الصورة» إذا لم يبدأ التنزيل تلقائياً.</p>
+    <div class="row"><button class="btn primary" id="previewOrder">أكمل الطلب</button><button class="btn" id="previewClose">إغلاق</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+/* ---------- إعدادات الربط بالمتجر (من رابط الصفحة) ----------
+   ?store=اسم المتجر
+   &wa=9665xxxxxxx         رقم واتساب لاستقبال الطلبات
+   &endpoint=https://...    رابط يستقبل الطلب (POST JSON)
+   &product=اسم المنتج      يظهر في الطلب
+   &sku=رمز المنتج
+------------------------------------------------------------- */
+const P = new URLSearchParams(location.search);
+const CFG = {
+  store: P.get('store') || 'استوديو النقش',
+  wa: (P.get('wa') || '').replace(/[^\d]/g,''),
+  endpoint: P.get('endpoint') || '',
+  product: P.get('product') || '',
+  sku: P.get('sku') || '',
+  inFrame: window.parent !== window
+};
+$('#storeName').textContent = CFG.store;
+document.title = CFG.store;
+if (CFG.product) $('#productHint').textContent = 'المنتج: ' + CFG.product + ' — املأ بياناتك وأرسل التصميم لتأكيد الطلب.';
+
+/* ---------- Canvas ---------- */
+const L = 1000;              // العرض المنطقي للتصميم
+let LH = 750;                // الارتفاع المنطقي
+let srcCanvas = null;        // الصورة الأصلية بعد التصغير
+let baseImg = null;
+let restoring = false;
+
+fabric.Object.prototype.set({
+  transparentCorners:false, cornerColor:'#ffffff', cornerStrokeColor:'#8c4a24', borderColor:'#8c4a24',
+  cornerSize:14, touchCornerSize:30, cornerStyle:'circle', borderScaleFactor:1.5, padding:6
+});
+const EXTRA = ['effect','baseColor','kind','patternId','fontKey'];
+
+const canvas = new fabric.Canvas('c', { preserveObjectStacking:true, backgroundColor:'#efe6da', selection:true, enableRetinaScaling:true });
+
+function fit(){
+  const wrap = $('#canvasWrap');
+  const maxW = Math.max(240, wrap.clientWidth - 32);
+  const maxH = window.innerWidth < 860 ? window.innerHeight*0.6 : Math.max(260, wrap.clientHeight - 32);
+  let w = maxW, h = w * LH / L;
+  if (h > maxH){ h = maxH; w = h * L / LH; }
+  canvas.setDimensions({ width: Math.round(w), height: Math.round(h) });
+  canvas.setZoom(w / L);
+  canvas.requestRenderAll();
+}
+window.addEventListener('resize', fit);
+
+/* ---------- تحميل الصورة ---------- */
+function loadSource(img){
+  const MAX = 2000;
+  const s = Math.min(1, MAX / Math.max(img.width, img.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  setBase(c);
+}
+function setBase(c, keepObjects){
+  const oldLH = LH;
+  srcCanvas = c;
+  LH = Math.round(L * c.height / c.width);
+  const fi = new fabric.Image(c, { selectable:false, evented:false });
+  fi.scaleX = fi.scaleY = L / c.width;
+  baseImg = fi;
+  canvas.setBackgroundImage(fi, () => { applyFilters(); });
+  if (!keepObjects){ /* keep objects but re-center vertically */
+    canvas.getObjects().forEach(o => { o.top = o.top * LH / oldLH; o.setCoords(); });
+  }
+  $('#empty').hidden = true;
+  $('#stageMeta').textContent = 'اسحب العناصر لتحريكها، واستخدم الزوايا للتكبير والتدوير';
+  fit();
+}
+function readFile(file){
+  if (!file || !file.type.startsWith('image/')) { toast('الملف ليس صورة. اختر صورة JPG أو PNG.'); return; }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => { loadSource(img); URL.revokeObjectURL(url); toast('تم تحميل صورة القطعة'); };
+  img.onerror = () => toast('تعذّر فتح الصورة. جرّب صورة أخرى.');
+  img.src = url;
+}
+['#camInput','#fileInput'].forEach(id => $(id).addEventListener('change', e => { readFile(e.target.files[0]); e.target.value=''; }));
+
+const stage = $('#stage');
+['dragenter','dragover'].forEach(ev => stage.addEventListener(ev, e => { e.preventDefault(); $('#empty').classList.add('drag'); }));
+['dragleave','drop'].forEach(ev => stage.addEventListener(ev, e => { e.preventDefault(); $('#empty').classList.remove('drag'); }));
+stage.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+document.addEventListener('paste', e => { const it = [...(e.clipboardData?.items||[])].find(i => i.type.startsWith('image/')); if (it) readFile(it.getAsFile()); });
+
+/* قطع نموذجية مرسومة برمجياً */
+function rand(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function sample(kind){
+  const W = 1600, H = 1100, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), r = rand(7);
+  if (kind === 'wood'){
+    const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#c08a57'); g.addColorStop(.5,'#b37a48'); g.addColorStop(1,'#a36a3c');
+    x.fillStyle = g; x.fillRect(0,0,W,H);
+    for (let i=0;i<140;i++){
+      const y0 = r()*H, amp = 6+r()*26, f = .002+r()*.004, ph = r()*6;
+      x.strokeStyle = `rgba(${90+r()*40|0},${50+r()*25|0},${20+r()*15|0},${.08+r()*.18})`; x.lineWidth = .8+r()*3.2;
+      x.beginPath(); for (let X=0; X<=W; X+=8){ const Y = y0 + Math.sin(X*f+ph)*amp + Math.sin(X*f*3.1)*amp*.25; X?x.lineTo(X,Y):x.moveTo(X,Y);} x.stroke();
+    }
+    x.fillStyle='rgba(70,35,12,.35)'; x.beginPath(); x.ellipse(W*.72,H*.38,34,16,0,0,7); x.fill();
+  } else if (kind === 'leather'){
+    const g = x.createRadialGradient(W/2,H/2,100,W/2,H/2,W*.7); g.addColorStop(0,'#7a4426'); g.addColorStop(1,'#4c2614');
+    x.fillStyle = g; x.fillRect(0,0,W,H);
+    for (let i=0;i<26000;i++){ x.fillStyle = `rgba(${r()<.5?0:255},${r()<.5?0:200},${r()<.5?0:150},${r()*.06})`; x.fillRect(r()*W, r()*H, 2+r()*3, 2+r()*3); }
+    x.setLineDash([16,12]); x.strokeStyle='rgba(235,200,160,.6)'; x.lineWidth=4; x.strokeRect(50,50,W-100,H-100);
+  } else if (kind === 'metal'){
+    const g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#d9dcdf'); g.addColorStop(.45,'#9fa5aa'); g.addColorStop(.55,'#c9cdd1'); g.addColorStop(1,'#80868b');
+    x.fillStyle = g; x.fillRect(0,0,W,H);
+    for (let i=0;i<900;i++){ x.strokeStyle=`rgba(255,255,255,${r()*.12})`; x.lineWidth=1; const y=r()*H; x.beginPath(); x.moveTo(0,y); x.lineTo(W,y+r()*4-2); x.stroke(); }
+  } else {
+    x.fillStyle='#cfe0e3'; x.fillRect(0,0,W,H);
+    const g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,'rgba(255,255,255,.75)'); g.addColorStop(.4,'rgba(255,255,255,.05)'); g.addColorStop(.6,'rgba(255,255,255,.35)'); g.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=g; x.fillRect(0,0,W,H);
+    x.strokeStyle='rgba(60,90,100,.35)'; x.lineWidth=10; x.strokeRect(30,30,W-60,H-60);
+  }
+  setBase(c);
+  $('#oPiece').selectedIndex = {wood:0,leather:1,metal:2,glass:3}[kind] ?? 0;
+  toast('قطعة نموذجية — يمكنك تجربة كل الأدوات عليها');
+}
+$$('[data-sample]').forEach(b => b.addEventListener('click', () => sample(b.dataset.sample)));
+$('#newBtn').addEventListener('click', () => $('#fileInput').click());
+
+/* فلاتر الصورة */
+const F = fabric.Image.filters;
+let bw = false;
+function applyFilters(){
+  if (!baseImg) return;
+  baseImg.filters = [
+    new F.Brightness({ brightness: +$('#fBright').value }),
+    new F.Contrast({ contrast: +$('#fContrast').value }),
+    new F.Saturation({ saturation: +$('#fSat').value })
+  ];
+  if (bw) baseImg.filters.push(new F.Grayscale());
+  baseImg.applyFilters(); canvas.requestRenderAll();
+}
+['#fBright','#fContrast','#fSat'].forEach(id => $(id).addEventListener('input', applyFilters));
+$('#bwImg').addEventListener('click', () => { bw = !bw; applyFilters(); });
+$('#resetImg').addEventListener('click', () => { $('#fBright').value = $('#fContrast').value = $('#fSat').value = 0; bw = false; applyFilters(); });
+$('#rotateImg').addEventListener('click', () => {
+  if (!srcCanvas) return;
+  const c = document.createElement('canvas'); c.width = srcCanvas.height; c.height = srcCanvas.width;
+  const x = c.getContext('2d'); x.translate(c.width/2, c.height/2); x.rotate(Math.PI/2); x.drawImage(srcCanvas, -srcCanvas.width/2, -srcCanvas.height/2);
+  setBase(c);
+});
+
+/* ---------- الألوان والتأثيرات ---------- */
+const COLORS = ['#3b2414','#000000','#ffffff','#8c4a24','#b88a2e','#7d7f82','#1f3b5a','#7a1f2b','#2f5d3a'];
+let curColor = COLORS[0];
+const sw = $('#swatches');
+COLORS.forEach(c => { const b = document.createElement('button'); b.className='sw'; b.style.background=c; b.dataset.c=c; b.setAttribute('aria-label','لون '+c); b.setAttribute('aria-pressed','false'); sw.appendChild(b); });
+sw.addEventListener('click', e => { const c = e.target.dataset?.c; if (c) setColor(c); });
+$('#colorPick').addEventListener('input', e => setColor(e.target.value));
+
+function goldGrad(h){ return new fabric.Gradient({ type:'linear', gradientUnits:'pixels', coords:{x1:0,y1:-h/2,x2:0,y2:h/2},
+  colorStops:[{offset:0,color:'#f6e27a'},{offset:.45,color:'#c99a2e'},{offset:.55,color:'#b07f1f'},{offset:1,color:'#f0d478'}] }); }
+
+function paint(o, color){
+  const set = (t) => {
+    if (t.kind === 'pattern') return;
+    if (t.fill && t.fill !== 'none' && t.fill !== '' && t.fill !== 'transparent') t.set('fill', color);
+    if (t.stroke && t.stroke !== 'none') t.set('stroke', color);
+  };
+  if (o.type === 'group') o.getObjects().forEach(set); else set(o);
+}
+function applyEffect(o, eff){
+  eff = eff || o.effect || 'none'; o.effect = eff;
+  const base = o.baseColor || curColor;
+  o.set({ shadow:null, globalCompositeOperation:'source-over' });
+  if (o.kind === 'pattern') { buildPatternFill(o, eff === 'gold' ? '#b8892f' : base); }
+  switch(eff){
+    case 'engrave':
+      paint(o, darken(base,.15));
+      o.set({ globalCompositeOperation:'multiply', opacity: Math.min(o.opacity,.85),
+        shadow:new fabric.Shadow({ color:'rgba(255,255,255,.55)', offsetX:1, offsetY:2, blur:1 }) });
+      break;
+    case 'burn':
+      paint(o, '#3a2010');
+      o.set({ globalCompositeOperation:'multiply', opacity: Math.min(o.opacity,.82),
+        shadow:new fabric.Shadow({ color:'rgba(70,30,5,.55)', offsetX:0, offsetY:0, blur:7 }) });
+      break;
+    case 'emboss':
+      paint(o, base);
+      o.set({ shadow:new fabric.Shadow({ color:'rgba(0,0,0,.45)', offsetX:3, offsetY:4, blur:5 }) });
+      break;
+    case 'gold':
+      if (o.type === 'text') o.set('fill', goldGrad(o.height||100));
+      else paint(o, '#c39a33');
+      o.set({ shadow:new fabric.Shadow({ color:'rgba(60,35,0,.45)', offsetX:1, offsetY:2, blur:3 }) });
+      break;
+    default: paint(o, base);
+  }
+  o.dirty = true;
+}
+function darken(hex, k){ const n = parseInt(hex.slice(1),16); const f = v => Math.max(0, Math.round(v*(1-k))).toString(16).padStart(2,'0');
+  return '#' + f(n>>16) + f((n>>8)&255) + f(n&255); }
+
+function setColor(c){
+  curColor = c; $('#colorPick').value = c;
+  $$('.sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === c)));
+  const objs = canvas.getActiveObjects();
+  objs.forEach(o => { o.baseColor = c; if (o.effect === 'gold' || o.effect === 'burn') o.effect = 'none'; applyEffect(o); });
+  if (canvas.isDrawingMode) canvas.freeDrawingBrush.color = c;
+  syncSel(); canvas.requestRenderAll(); if (objs.length) snapshot();
+}
+
+/* ---------- الخطوط ---------- */
+const FONTS = [
+  { key:'Amiri', label:'نسخ', sample:'محمد' },
+  { key:'Aref Ruqaa', label:'رقعة', sample:'محمد' },
+  { key:'Reem Kufi', label:'كوفي', sample:'محمد' },
+  { key:'Lalezar', label:'عريض', sample:'محمد' },
+  { key:'Cairo', label:'حديث', sample:'محمد' },
+  { key:'Great Vibes', label:'English script', sample:'Sara' },
+  { key:'Playfair Display', label:'English serif', sample:'Sara' }
+];
+let curFont = 'Amiri';
+const fl = $('#fontList');
+FONTS.forEach(f => { const b = document.createElement('button'); b.type='button'; b.style.fontFamily = `"${f.key}", serif`;
+  b.innerHTML = `${f.sample} <small style="font-family:var(--font-body);font-size:.7rem;color:var(--muted)">${f.label}</small>`;
+  b.dataset.font = f.key; b.setAttribute('aria-pressed', String(f.key === curFont)); fl.appendChild(b); });
+fl.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  curFont = b.dataset.font; $$('#fontList button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const o = canvas.getActiveObject();
+  if (o && o.type === 'text'){ await loadFont(curFont); o.set('fontFamily', curFont); applyEffect(o); canvas.requestRenderAll(); snapshot(); }
+});
+async function loadFont(f){ try { await document.fonts.load(`80px "${f}"`, 'محمد Sara'); } catch(_){} }
+
+function isArabic(s){ return /[؀-ۿ]/.test(s); }
+async function addText(){
+  const val = $('#textValue').value.trim(); if (!val){ toast('اكتب النص أولاً'); return; }
+  await loadFont(curFont);
+  const t = new fabric.Text(val, { left:L/2, top:LH/2, originX:'center', originY:'center', fontFamily:curFont, fontSize:110,
+    direction: isArabic(val) ? 'rtl' : 'ltr', textAlign:'center' });
+  t.kind = 'text'; t.baseColor = curColor; t.effect = 'engrave';
+  fitInside(t, .7); applyEffect(t); canvas.add(t); canvas.setActiveObject(t); canvas.requestRenderAll();
+}
+$('#addTextBtn').addEventListener('click', addText);
+$('#textValue').addEventListener('input', e => {
+  const o = canvas.getActiveObject();
+  if (o && o.type === 'text' && e.target.value.trim()){ o.set({ text:e.target.value, direction: isArabic(e.target.value)?'rtl':'ltr' }); applyEffect(o); canvas.requestRenderAll(); }
+});
+$('#textValue').addEventListener('change', () => { const o = canvas.getActiveObject(); if (o && o.type==='text') snapshot(); });
+$('#textValue').addEventListener('keydown', e => { if (e.key === 'Enter' && !(canvas.getActiveObject()?.type === 'text')) addText(); });
+
+function fitInside(o, frac){ const maxW = L*frac, maxH = LH*frac; const s = Math.min(1, maxW/o.width, maxH/o.height); o.scale(s * (o.scaleX||1)); }
+
+/* ---------- الزخارف (SVG) ---------- */
+function petals(n, rx, ry, d){ let s=''; for (let i=0;i<n;i++) s += `<ellipse cx="50" cy="${50-d}" rx="${rx}" ry="${ry}" transform="rotate(${i*360/n} 50 50)"/>`; return s; }
+function starPts(n, R, r){ const p=[]; for (let i=0;i<n*2;i++){ const a = Math.PI*i/n - Math.PI/2, k = i%2?r:R; p.push((50+k*Math.cos(a)).toFixed(1)+','+(50+k*Math.sin(a)).toFixed(1)); } return p.join(' '); }
+const ORN = [
+  { id:'rub', name:'نجمة ثمانية', svg:`<g fill="none" stroke="#000" stroke-width="4"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="14"/></g>` },
+  { id:'rose', name:'وردة', svg:`<g fill="none" stroke="#000" stroke-width="3">${petals(8,9,20,22)}<circle cx="50" cy="50" r="8"/></g>` },
+  { id:'star12', name:'نجمة', svg:`<g fill="none" stroke="#000" stroke-width="3"><polygon points="${starPts(12,46,30)}"/><polygon points="${starPts(6,26,15)}"/></g>` },
+  { id:'mandala', name:'ماندالا', svg:`<g fill="none" stroke="#000" stroke-width="2.4"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/>${petals(16,4,10,40)}${petals(8,7,14,22)}<circle cx="50" cy="50" r="7"/></g>` },
+  { id:'crescent', name:'هلال', svg:`<path fill="#000" d="M50 10A40 40 0 1 0 50 90A28 40 0 1 1 50 10Z"/><polygon fill="#000" points="${starPts(5,12,5).split(' ').map(p=>{const [a,b]=p.split(',');return (+a+22)+','+(+b-8)}).join(' ')}"/>` },
+  { id:'heart', name:'قلب', svg:`<path fill="none" stroke="#000" stroke-width="5" d="M50 86S10 62 10 34a20 20 0 0 1 40-6a20 20 0 0 1 40 6c0 28-40 52-40 52z"/>` },
+  { id:'branch', name:'غصن', svg:`<g fill="none" stroke="#000" stroke-width="3"><path d="M10 80C35 70 60 45 90 15"/>${[[24,72,-30],[38,62,-50],[52,48,-30],[64,36,-55],[76,26,-30]].map(([x,y,a],i)=>`<ellipse cx="${x}" cy="${y-(i%2?-6:8)}" rx="4" ry="9" transform="rotate(${i%2?a+100:a} ${x} ${y})"/>`).join('')}</g>` },
+  { id:'corner', name:'ركن', svg:`<g fill="none" stroke="#000" stroke-width="3"><path d="M6 94V40C6 20 20 6 40 6h54"/><path d="M16 94V44c0-16 12-28 28-28h50"/><path d="M28 60c0-18 14-32 32-32"/><circle cx="30" cy="30" r="6"/></g>` },
+  { id:'frameC', name:'إطار دائري', svg:`<g fill="none" stroke="#000" stroke-width="2.5"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40" stroke-dasharray="1 5" stroke-linecap="round" stroke-width="3"/><circle cx="50" cy="50" r="35"/></g>` },
+  { id:'frameR', name:'إطار مستطيل', w:160, svg:`<g fill="none" stroke="#000" stroke-width="1.3"><rect x="4" y="4" width="152" height="92" rx="6"/><rect x="9" y="9" width="142" height="82" rx="3"/><circle cx="9" cy="9" r="3"/><circle cx="151" cy="9" r="3"/><circle cx="9" cy="91" r="3"/><circle cx="151" cy="91" r="3"/></g>` },
+  { id:'band', name:'شريط', w:200, h:40, svg:`<g fill="none" stroke="#000" stroke-width="2.5"><path d="M0 4H200M0 36H200"/>${Array.from({length:10},(_,i)=>`<path d="M${i*20} 20l10-10 10 10-10 10z"/><circle cx="${i*20+10}" cy="20" r="2.5" fill="#000"/>`).join('')}</g>` },
+  { id:'arch', name:'قوس', svg:`<g fill="none" stroke="#000" stroke-width="3"><path d="M15 95V45C15 25 30 12 50 4C70 12 85 25 85 45V95"/><path d="M24 95V47c0-16 12-27 26-34c14 7 26 18 26 34v48"/></g>` }
+];
+const og = $('#ornGrid');
+ORN.forEach(o => { const b = document.createElement('button'); b.className='orn'; b.title=o.name; b.setAttribute('aria-label', o.name);
+  b.innerHTML = `<svg viewBox="0 0 ${o.w||100} ${o.h||100}">${o.svg.replace(/#000/g,'currentColor')}</svg>`;
+  b.addEventListener('click', () => addOrn(o)); og.appendChild(b); });
+
+function addOrn(o){ return new Promise(done => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${o.w||100} ${o.h||100}" width="${o.w||100}" height="${o.h||100}">${o.svg}</svg>`;
+  fabric.loadSVGFromString(svg, (objs, opts) => {
+    const g = fabric.util.groupSVGElements(objs, opts);
+    g.set({ left:L/2, top:LH/2, originX:'center', originY:'center' });
+    g.kind = 'orn'; g.baseColor = curColor; g.effect = 'engrave';
+    g.scale(Math.min(L, LH) * (o.w ? .55 : .35) / Math.max(g.width, g.height));
+    applyEffect(g); canvas.add(g); canvas.setActiveObject(g); canvas.requestRenderAll(); done(g);
+  }); }); }
+
+/* ---------- النقشات المتكررة ---------- */
+const PATS = {
+  diamond:{ name:'معيّنات', draw(x,s,c){ x.strokeStyle=c; x.lineWidth=s*.06; x.beginPath(); x.moveTo(s/2,0); x.lineTo(s,s/2); x.lineTo(s/2,s); x.lineTo(0,s/2); x.closePath(); x.stroke(); } },
+  dots:{ name:'نقاط', draw(x,s,c){ x.fillStyle=c; [[.25,.25],[.75,.75]].forEach(([a,b])=>{ x.beginPath(); x.arc(a*s,b*s,s*.09,0,7); x.fill(); }); } },
+  stars:{ name:'نجوم', draw(x,s,c){ x.strokeStyle=c; x.lineWidth=s*.04; const h=s/2; x.save(); x.translate(h,h); for(let k=0;k<2;k++){ x.save(); x.rotate(k*Math.PI/4); x.strokeRect(-s*.28,-s*.28,s*.56,s*.56); x.restore(); } x.restore(); x.beginPath(); x.moveTo(0,h); x.lineTo(s*.1,h); x.moveTo(s*.9,h); x.lineTo(s,h); x.moveTo(h,0); x.lineTo(h,s*.1); x.moveTo(h,s*.9); x.lineTo(h,s); x.stroke(); } },
+  waves:{ name:'أمواج', draw(x,s,c){ x.strokeStyle=c; x.lineWidth=s*.05; for(let r=0;r<2;r++){ x.beginPath(); const y=s*(.25+r*.5); x.moveTo(0,y); x.bezierCurveTo(s*.25,y-s*.2,s*.25,y+s*.2,s*.5,y); x.bezierCurveTo(s*.75,y-s*.2,s*.75,y+s*.2,s,y); x.stroke(); } } },
+  chevron:{ name:'زِكزاك', draw(x,s,c){ x.strokeStyle=c; x.lineWidth=s*.07; for(let r=0;r<2;r++){ const y=s*(.3+r*.5); x.beginPath(); x.moveTo(0,y); x.lineTo(s/2,y-s*.22); x.lineTo(s,y); x.stroke(); } } },
+  scales:{ name:'حراشف', draw(x,s,c){ x.strokeStyle=c; x.lineWidth=s*.05; [[0,0],[s,0],[s/2,s/2],[0,s],[s,s]].forEach(([a,b])=>{ x.beginPath(); x.arc(a,b,s/2,0,Math.PI); x.stroke(); }); } }
+};
+function tile(id, color, size){ const c = document.createElement('canvas'); c.width = c.height = size; PATS[id].draw(c.getContext('2d'), size, color); return c; }
+const pg = $('#patGrid');
+Object.entries(PATS).forEach(([id,p]) => { const b = document.createElement('button'); b.className='pat'; b.type='button';
+  const t = tile(id, getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || '#756a5f', 28);
+  b.style.backgroundImage = `url(${t.toDataURL()})`; b.innerHTML = `<span>${p.name}</span>`;
+  b.addEventListener('click', () => addPattern(id)); pg.appendChild(b); });
+
+function buildPatternFill(o, color){ o.set('fill', new fabric.Pattern({ source: tile(o.patternId, color, 60), repeat:'repeat' })); }
+function addPattern(id){
+  const r = new fabric.Rect({ left:L/2, top:LH/2, originX:'center', originY:'center', width:L*.6, height:LH*.4, opacity:.7, strokeWidth:0 });
+  r.kind = 'pattern'; r.patternId = id; r.baseColor = curColor; r.effect = 'engrave';
+  applyEffect(r); canvas.add(r); canvas.setActiveObject(r); canvas.requestRenderAll();
+}
+
+/* ---------- الرسم الحر ---------- */
+canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
+canvas.freeDrawingBrush.width = 8; canvas.freeDrawingBrush.color = curColor;
+function setDrawing(on){
+  canvas.isDrawingMode = on; canvas.freeDrawingBrush.color = curColor;
+  $('#drawToggle').textContent = on ? 'إيقاف الرسم' : 'ابدأ الرسم';
+  $('#drawToggle').classList.toggle('primary', !on);
+  $('#stageMeta').textContent = on ? 'وضع الرسم مفعّل — ارسم على القطعة' : 'اسحب العناصر لتحريكها، واستخدم الزوايا للتكبير والتدوير';
+}
+$('#drawToggle').addEventListener('click', () => { if (!baseImg) sample('wood'); setDrawing(!canvas.isDrawingMode); });
+$('#brushSize').addEventListener('input', e => canvas.freeDrawingBrush.width = +e.target.value);
+canvas.on('path:created', e => { const p = e.path; p.kind='path'; p.baseColor=curColor; p.effect='engrave'; applyEffect(p); canvas.requestRenderAll(); snapshot(); });
+
+/* ---------- التحديد ---------- */
+function syncSel(){
+  const o = canvas.getActiveObject();
+  const pane = $('#selPane');
+  if (!o){ pane.hidden = true; return; }
+  pane.hidden = false;
+  $('#selTitle').textContent = o.type === 'activeSelection' ? 'عدة عناصر' : ({text:'النص المحدد', orn:'الزخرفة المحددة', pattern:'النقشة المحددة', path:'الرسمة المحددة'}[o.kind] || 'العنصر المحدد');
+  $$('#effectSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.eff === (o.effect||'none'))));
+  $('#opacity').value = o.opacity;
+  const c = o.baseColor || curColor; $('#colorPick').value = c; $$('.sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === c)));
+  if (o.type === 'text'){ $('#textValue').value = o.text; curFont = o.fontFamily; $$('#fontList button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.font === curFont))); }
+}
+canvas.on('selection:created', syncSel); canvas.on('selection:updated', syncSel); canvas.on('selection:cleared', syncSel);
+let demo = P.get('demo') !== '0';
+canvas.on('selection:created', e => { if (!demo && e.selected?.[0]?.type === 'text') showTab('text'); });
+
+$('#effectSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  canvas.getActiveObjects().forEach(o => { if (b.dataset.eff === 'none' || b.dataset.eff === 'emboss') o.opacity = 1; applyEffect(o, b.dataset.eff); });
+  syncSel(); canvas.requestRenderAll(); snapshot(); });
+$('#opacity').addEventListener('input', e => { canvas.getActiveObjects().forEach(o => o.set('opacity', +e.target.value)); canvas.requestRenderAll(); });
+$('#opacity').addEventListener('change', snapshot);
+$('#delBtn').addEventListener('click', removeSel);
+function removeSel(){ const a = canvas.getActiveObjects(); if (!a.length) return; a.forEach(o => canvas.remove(o)); canvas.discardActiveObject(); canvas.requestRenderAll(); }
+$('#dupBtn').addEventListener('click', () => { const o = canvas.getActiveObject(); if (!o || o.type==='activeSelection') return;
+  o.clone(cl => { cl.set({ left:o.left+30, top:o.top+30 }); EXTRA.forEach(k => cl[k] = o[k]); applyEffect(cl); canvas.add(cl); canvas.setActiveObject(cl); canvas.requestRenderAll(); }, EXTRA); });
+$('#flipBtn').addEventListener('click', () => { const o = canvas.getActiveObject(); if (o){ o.set('flipX', !o.flipX); canvas.requestRenderAll(); snapshot(); } });
+$('#centerBtn').addEventListener('click', () => { const o = canvas.getActiveObject(); if (o){ o.set({ originX:'center', originY:'center', left:L/2, top:LH/2 }); o.setCoords(); canvas.requestRenderAll(); snapshot(); } });
+$('#upBtn').addEventListener('click', () => { const o = canvas.getActiveObject(); if (o){ canvas.bringForward(o); snapshot(); } });
+$('#downBtn').addEventListener('click', () => { const o = canvas.getActiveObject(); if (o){ canvas.sendBackwards(o); snapshot(); } });
+
+document.addEventListener('keydown', e => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if ((e.key === 'Delete' || e.key === 'Backspace') && !typing){ removeSel(); e.preventDefault(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing){ e.shiftKey ? redo() : undo(); e.preventDefault(); }
+});
+
+/* ---------- تراجع / إعادة ---------- */
+let hist = [], hi = -1;
+function snapshot(){
+  if (restoring) return;
+  const s = JSON.stringify(canvas.getObjects().map(o => o.toObject(EXTRA)));
+  if (hist[hi] === s) return;
+  hist = hist.slice(0, hi + 1); hist.push(s); if (hist.length > 40) hist.shift(); hi = hist.length - 1; updHist();
+}
+function restore(s){
+  restoring = true;
+  fabric.util.enlivenObjects(JSON.parse(s), objs => {
+    canvas.getObjects().slice().forEach(o => canvas.remove(o));
+    objs.forEach(o => { if (o.kind === 'pattern') buildPatternFill(o, o.effect === 'gold' ? '#b8892f' : o.baseColor); canvas.add(o); });
+    canvas.discardActiveObject(); canvas.requestRenderAll(); restoring = false; updHist(); syncSel();
+  });
+}
+function undo(){ if (hi > 0){ hi--; restore(hist[hi]); } }
+function redo(){ if (hi < hist.length - 1){ hi++; restore(hist[hi]); } }
+function updHist(){ $('#undoBtn').disabled = hi <= 0; $('#redoBtn').disabled = hi >= hist.length - 1; }
+$('#undoBtn').addEventListener('click', undo); $('#redoBtn').addEventListener('click', redo);
+canvas.on('object:added', () => { if (!canvas.isDrawingMode) snapshot(); });
+canvas.on('object:removed', snapshot); canvas.on('object:modified', snapshot);
+
+/* ---------- تبويبات ---------- */
+function showTab(t){
+  $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== t);
+  if (t !== 'draw' && canvas.isDrawingMode) setDrawing(false);
+}
+$$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+/* ---------- التصدير ---------- */
+function exportPNG(){
+  canvas.discardActiveObject(); canvas.requestRenderAll();
+  const target = srcCanvas ? Math.max(1200, srcCanvas.width) : 1600;
+  return canvas.toDataURL({ format:'png', multiplier: target / canvas.getWidth() });
+}
+function exportJPG(){ canvas.discardActiveObject(); return canvas.toDataURL({ format:'jpeg', quality:.85, multiplier: 1400 / canvas.getWidth() }); }
+function download(data, name){ const a = document.createElement('a'); a.href = data; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+
+$('#downloadBtn').addEventListener('click', () => {
+  if (!baseImg && !canvas.getObjects().length){ toast('أضف صورة القطعة أولاً'); return; }
+  const d = exportPNG(); download(d, 'تصميمي.png');
+  $('#previewImg').src = d; $('#previewModal').hidden = false;
+});
+$('#previewClose').addEventListener('click', () => $('#previewModal').hidden = true);
+$('#previewOrder').addEventListener('click', () => { $('#previewModal').hidden = true; showTab('order'); $('#oName').focus(); });
+$('#orderTopBtn').addEventListener('click', () => { showTab('order'); if (window.innerWidth < 860) $('.panel').scrollIntoView({behavior:'smooth'}); setTimeout(() => $('#oName').focus(), 300); });
+
+/* ---------- الطلب ---------- */
+$('#orderForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const st = $('#orderStatus');
+  if (!baseImg && !canvas.getObjects().length){ toast('صوّر القطعة وأضف تصميمك قبل الإرسال'); showTab('photo'); return; }
+  const order = {
+    type:'nuaman-design-order',
+    name: $('#oName').value.trim(), phone: $('#oPhone').value.trim(),
+    piece: $('#oPiece').value, size: $('#oSize').value.trim(), notes: $('#oNotes').value.trim(),
+    product: CFG.product, sku: CFG.sku,
+    texts: canvas.getObjects().filter(o => o.type === 'text').map(o => ({ text:o.text, font:o.fontFamily, effect:o.effect })),
+    image: exportJPG(), design: canvas.getObjects().map(o => o.toObject(EXTRA)), createdAt: new Date().toISOString()
+  };
+  const done = [];
+  if (CFG.inFrame){ try { window.parent.postMessage(order, '*'); done.push('المتجر'); } catch(_){} }
+  if (CFG.endpoint){
+    try { const r = await fetch(CFG.endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(order) });
+      if (!r.ok) throw new Error(r.status); done.push('النظام');
+    } catch(err){ st.hidden=false; st.className='status'; st.textContent='تعذّر الإرسال الآن. تحقق من الاتصال وحاول مرة أخرى.'; return; }
+  }
+  if (CFG.wa){
+    download(order.image, 'تصميمي.jpg');
+    const msg = `طلب تصميم نقش\nالاسم: ${order.name}\nالجوال: ${order.phone}\nالقطعة: ${order.piece}${order.size?' — '+order.size:''}` +
+      (order.product ? `\nالمنتج: ${order.product}` : '') +
+      (order.texts.length ? `\nالنص: ${order.texts.map(t=>t.text).join(' | ')}` : '') +
+      (order.notes ? `\nملاحظات: ${order.notes}` : '') + `\n(صورة التصميم مرفقة)`;
+    window.open(`https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}`, '_blank');
+    done.push('واتساب');
+  }
+  st.hidden = false;
+  if (done.length){ st.className='status ok'; st.textContent = CFG.wa && done.length === 1 ? 'تم حفظ صورة التصميم وفتح واتساب. أرفق الصورة في المحادثة ثم اضغط إرسال.' : 'تم استلام طلبك، وسنتواصل معك قريباً على ' + order.phone; }
+  else { download(order.image, 'تصميمي.jpg'); st.className='status'; st.textContent='تم حفظ صورة التصميم على جهازك. (وضع تجريبي: لم يُربط المتجر بعد)'; }
+});
+
+/* ---------- مساعدات ---------- */
+let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
+
+/* ---------- بداية ---------- */
+fit(); snapshot(); updHist();
+if (demo) {
+  // معاينة جاهزة: قطعة خشب نموذجية عليها اسم وزخرفة
+  Promise.all([loadFont('Aref Ruqaa'), loadFont('Amiri')]).then(async () => {
+    sample('wood');
+    curFont = 'Aref Ruqaa'; $$('#fontList button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.font === curFont)));
+    $('#textValue').value = 'بيت العائلة'; await addText();
+    const t = canvas.getActiveObject(); t.set({ top: LH*0.47 }); t.setCoords();
+    const f = await addOrn(ORN.find(o => o.id === 'frameR'));
+    f.scaleToWidth(L*.82, true); f.set({ top:LH*.5 }); f.setCoords(); canvas.sendToBack(f);
+    canvas.discardActiveObject(); canvas.requestRenderAll(); hist = []; hi = -1; snapshot(); $('#textValue').value = 'بسم الله'; demo = false; showTab('photo');
+  });
+}
+// إخبار المتجر بارتفاع الصفحة عند التضمين في iframe
+if (CFG.inFrame){ const send = () => window.parent.postMessage({ type:'nuaman-height', height: document.documentElement.scrollHeight }, '*'); window.addEventListener('load', send); window.addEventListener('resize', send); }
+})();
+</script>
+</body>
+</html>
